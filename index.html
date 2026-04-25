@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRD 2026 | Inventory Control</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .sidebar-active { border-right: 4px solid #4f46e5; background: #f8fafc; }
+        .status-pill { font-size: 9px; font-weight: 900; padding: 4px 10px; border-radius: 99px; text-transform: uppercase; }
+        .bg-pending { background: #fef9c3; color: #854d0e; }
+        .bg-ready { background: #dcfce7; color: #166534; }
+        .bg-urgent { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col">
+        <div class="p-6 border-b border-slate-100 flex items-center gap-3">
+            <div class="bg-indigo-600 text-white px-2 py-1 rounded font-black text-xs">ADMIN</div>
+            <span class="font-black text-slate-800 tracking-tighter">INVENTORY</span>
+        </div>
+        <nav class="flex-1 p-4 space-y-2">
+            <button onclick="switchTab('incoming')" id="tab-incoming" class="w-full text-left p-3 rounded-xl text-xs font-black text-slate-500 hover:bg-slate-50 transition sidebar-active">INCOMING PRFs</button>
+            <button onclick="switchTab('master')" id="tab-master" class="w-full text-left p-3 rounded-xl text-xs font-black text-slate-500 hover:bg-slate-50 transition">MASTER STOCK</button>
+        </nav>
+        <div class="p-4 border-t border-slate-100">
+            <button id="logout-btn" class="w-full py-3 text-[10px] font-black text-red-500 uppercase bg-red-50 rounded-xl hover:bg-red-100 transition">Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden">
+        
+        <section id="view-incoming" class="flex-1 flex flex-col overflow-hidden">
+            <header class="p-6 bg-white border-b border-slate-200 flex justify-between items-center">
+                <h1 class="text-sm font-black text-slate-800 uppercase tracking-widest">Active Requests</h1>
+                <div class="flex gap-2">
+                    <input type="text" placeholder="Filter by PRF or Asset..." class="bg-slate-100 border-none rounded-xl px-4 py-2 text-xs w-64 outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </header>
+            <div id="prf-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                </div>
+        </section>
+
+        <section id="view-master" class="hidden flex-1 flex flex-col overflow-hidden">
+            <header class="p-6 bg-white border-b border-slate-200 flex justify-between items-center">
+                <h1 class="text-sm font-black text-slate-800 uppercase tracking-widest">Inventory Database</h1>
+                <button onclick="openNewItemModal()" class="bg-indigo-600 text-white text-[10px] font-black px-4 py-2 rounded-xl shadow-lg shadow-indigo-200 uppercase tracking-widest">+ Add New SKU</button>
+            </header>
+            <div class="flex-1 overflow-y-auto p-6">
+                <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-50 font-black text-slate-400 uppercase border-b border-slate-200">
+                            <tr>
+                                <th class="p-4">Item ID</th>
+                                <th class="p-4">Description</th>
+                                <th class="p-4">Current Stock</th>
+                                <th class="p-4">Unit</th>
+                                <th class="p-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="master-stock-body" class="divide-y divide-slate-50"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="update-modal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-[2.5rem] shadow-2xl overflow-hidden animate-slide">
+            <div class="p-8 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+                <div>
+                    <h2 id="m-prf-no" class="text-2xl font-black text-slate-800 tracking-tighter">PRF-0000</h2>
+                    <p id="m-prf-meta" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1"></p>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-2xl font-light">✕</button>
+            </div>
+            <div class="p-8 space-y-6 max-h-[60vh] overflow-y-auto">
+                <div id="m-item-list" class="space-y-3">
+                    </div>
+                <hr class="border-slate-100">
+                <div class="space-y-3">
+                    <label class="text-[10px] font-black text-slate-400 uppercase">Internal Remarks / Chat</label>
+                    <div id="m-remarks" class="bg-slate-50 p-4 rounded-2xl text-[11px] space-y-2"></div>
+                    <div class="flex gap-2 mt-4">
+                        <input type="text" id="m-new-remark" placeholder="Send update to workshop..." class="flex-1 bg-white border border-slate-200 p-4 rounded-2xl text-xs outline-none">
+                        <button id="m-send-btn" class="bg-indigo-600 text-white font-bold px-6 rounded-2xl">REPLY</button>
+                    </div>
+                </div>
+            </div>
+            <div class="p-8 bg-white border-t border-slate-200 flex gap-3">
+                <button onclick="updateGlobalStatus('In-Progress')" class="flex-1 bg-amber-500 text-white font-black py-4 rounded-2xl text-[10px] uppercase tracking-widest">Mark as In-Progress</button>
+                <button onclick="updateGlobalStatus('Delivered')" class="flex-1 bg-emerald-600 text-white font-black py-4 rounded-2xl text-[10px] uppercase tracking-widest">Mark as Completed</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getDatabase, ref, onValue, update, push, get } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+
+        // CONFIG (Same as Workshop app)
+        const firebaseConfig = {
+            apiKey: "AIzaSyCLdwgFDeZRPGg666z5Vm9ZGJ74QfsP1Hg",
+            authDomain: "srdprf-2026.firebaseapp.com",
+            projectId: "srdprf-2026",
+            databaseURL: "https://srdprf-2026-default-rtdb.firebaseio.com/",
+            storageBucket: "srdprf-2026.firebasestorage.app",
+            messagingSenderId: "736052583789",
+            appId: "1:736052583789:web:5828ad0e5beb3b15218e64"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const auth = getAuth(app);
+        let activePrfKey = null;
+
+        onAuthStateChanged(auth, user => {
+            if(!user) window.location.href = "login.html"; // Redirect if not logged in
+            loadPRFs();
+            loadMasterStock();
+        });
+
+        // TABS
+        window.switchTab = (tab) => {
+            document.getElementById('view-incoming').classList.toggle('hidden', tab !== 'incoming');
+            document.getElementById('view-master').classList.toggle('hidden', tab !== 'master');
+            document.getElementById('tab-incoming').classList.toggle('sidebar-active', tab === 'incoming');
+            document.getElementById('tab-master').classList.toggle('sidebar-active', tab === 'master');
+        };
+
+        // LOAD PRFS
+        function loadPRFs() {
+            onValue(ref(db, 'prfs'), snap => {
+                const container = document.getElementById('prf-container');
+                let html = '';
+                snap.forEach(child => {
+                    const p = child.val();
+                    const key = child.key;
+                    html += `
+                        <div onclick='openUpdateModal("${key}", ${JSON.stringify(p)})' class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm flex justify-between items-center cursor-pointer hover:border-indigo-400 transition-all">
+                            <div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-xs font-black text-slate-800 tracking-tighter">${p.prfNo}</span>
+                                    <span class="status-pill ${p.status === 'Pending' ? 'bg-pending' : 'bg-ready'}">${p.status}</span>
+                                </div>
+                                <p class="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-widest">Asset: ${p.assetName} • By: ${p.createdBy.split('@')[0]}</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[10px] font-black text-slate-700">${p.items.length} Items</div>
+                                <p class="text-[8px] text-slate-300 font-bold uppercase mt-1">${new Date(p.timestamp).toLocaleString()}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html || '<p class="text-center text-slate-400 text-xs py-20 uppercase font-black tracking-widest opacity-30 tracking-tighter">No active PRFs</p>';
+            });
+        }
+
+        // LOAD MASTER STOCK
+        function loadMasterStock() {
+            onValue(ref(db, 'inventory_list'), snap => {
+                const body = document.getElementById('master-stock-body');
+                let html = '';
+                snap.forEach(child => {
+                    const item = child.val();
+                    html += `
+                        <tr>
+                            <td class="p-4 font-mono font-bold text-slate-400">${item.ItemID}</td>
+                            <td class="p-4 font-black text-slate-800">${item.ProductName}</td>
+                            <td class="p-4"><input type="number" onchange="updateStock('${child.key}', this.value)" value="${item.Qty || 0}" class="w-20 bg-slate-100 p-2 rounded-lg text-center font-bold"></td>
+                            <td class="p-4 font-bold text-slate-400 uppercase">${item.Unit || 'PCS'}</td>
+                            <td class="p-4 text-right"><button class="text-indigo-600 font-black">History</button></td>
+                        </tr>
+                    `;
+                });
+                body.innerHTML = html;
+            });
+        }
+
+        // UPDATE ITEM MODAL
+        window.openUpdateModal = (key, p) => {
+            activePrfKey = key;
+            document.getElementById('m-prf-no').innerText = p.prfNo;
+            document.getElementById('m-prf-meta').innerText = `Asset: ${p.assetName} | SR: ${p.srNo} | WO: ${p.woNo}`;
+            
+            const itemList = document.getElementById('m-item-list');
+            itemList.innerHTML = p.items.map((item, idx) => `
+                <div class="flex justify-between items-center bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="flex-1">
+                        <p class="text-xs font-black text-slate-800">${item.ProductName}</p>
+                        <p class="text-[9px] font-bold text-slate-400">${item.qty} ${item.Unit}</p>
+                    </div>
+                    <select onchange="updateItemStatus(${idx}, this.value)" class="bg-slate-100 border-none rounded-xl text-[9px] font-black p-2 outline-none">
+                        <option value="Pending" ${item.itemStatus==='Pending'?'selected':''}>PENDING</option>
+                        <option value="Ordered" ${item.itemStatus==='Ordered'?'selected':''}>ORDERED</option>
+                        <option value="Received" ${item.itemStatus==='Received'?'selected':''}>RECEIVED</option>
+                        <option value="Out of Stock" ${item.itemStatus==='Out of Stock'?'selected':''}>OUT OF STOCK</option>
+                    </select>
+                </div>
+            `).join('');
+
+            const remarksBox = document.getElementById('m-remarks');
+            remarksBox.innerHTML = (p.remarksHistory || []).map(r => `
+                <div class="p-2 border-b border-slate-100 ${r.sender==='inventory' ? 'text-indigo-600' : 'text-slate-600'}">
+                    <b class="uppercase text-[8px]">${r.sender}:</b> ${r.msg}
+                </div>
+            `).join('') || 'No remarks yet';
+
+            document.getElementById('update-modal').classList.remove('hidden');
+        };
+
+        window.updateItemStatus = async (idx, status) => {
+            const snap = await get(ref(db, `prfs/${activePrfKey}`));
+            const items = snap.val().items;
+            items[idx].itemStatus = status;
+            await update(ref(db, `prfs/${activePrfKey}`), { items: items });
+        };
+
+        window.updateGlobalStatus = async (status) => {
+            await update(ref(db, `prfs/${activePrfKey}`), { status: status });
+            closeModal();
+        };
+
+        document.getElementById('m-send-btn').addEventListener('click', async () => {
+            const msg = document.getElementById('m-new-remark').value;
+            if(!msg) return;
+            const snap = await get(ref(db, `prfs/${activePrfKey}`));
+            const history = snap.val().remarksHistory || [];
+            history.push({ msg, sender: 'inventory', time: Date.now() });
+            await update(ref(db, `prfs/${activePrfKey}`), { remarksHistory: history });
+            document.getElementById('m-new-remark').value = '';
+            openUpdateModal(activePrfKey, (await get(ref(db, `prfs/${activePrfKey}`))).val());
+        });
+
+        window.closeModal = () => document.getElementById('update-modal').classList.add('hidden');
+        window.updateStock = (key, val) => update(ref(db, `inventory_list/${key}`), { Qty: val });
+        document.getElementById('logout-btn').addEventListener('click', () => signOut(auth).then(()=>window.location.reload()));
+
+    </script>
+</body>
+</html>
