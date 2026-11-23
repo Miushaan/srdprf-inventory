@@ -1,285 +1,2912 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SRD 2026 | Inventory Management</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
-        
-        body { font-family: 'Inter', sans-serif; }
-        
-        .nav-link.active { 
-            background: #4f46e5; 
-            color: white !important; 
-        }
-        
-        /* Modern Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        
-        .flat-card {
-            transition: all 0.2s ease;
-            border: 1px solid #e2e8f0;
-        }
-        .flat-card:hover {
-            border-color: #4f46e5;
-            background: #f8fafc;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitMate</title>
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  --rf:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAzCAYAAAAAcY9ZAAAFh0lEQVR42u2bW4gcRRSGv+6Zddc1XmJATRC8IEEIKioaNC6igkaRjQhqiJCI9ydRvIEKoi8SRFBfBJ+CouKFmBfNi4igQSNENz7EqMTgBhUjZl1N1p3p6R4f+pQey+rumskk6Z6ZA8V0b9//+uuc/5yqhaG5LADqan8B8DDwHdAAdgM3D2FyW01tHw3cC3wNtK3WBFYM4XIDNwLcCexUgMVAItuR/H48hC0FLlBD91ZguwKuJeDZDEyEhQNroTRjNwJbPYAz4LWA+UEFTg/Xa4CPPIEzQ7kp2y9VGYS6ajWLTT7ArQDes4DJAy5Rvq8NvAqMVRW8PKs7/JoG7nzgTQu4VgHj9PFp4Hatd6oGXgIsAa4HzgT2AzvE8e9ygNmS7bOAR4Hb5O+GVbWMZ8WCj+mwaeBlGbb75O/tKjLvBuA3B1MawDZgvQxPc/5i4FngT8vPZTHOPrYVuAs4PkPyVAa8ADgdmFNCNpLmAmRK2LLXAifJAU4f2wRc7WB0UEW/Z9KqxxR4LicfC6BJATjtnOCxEbgkRytWOkt4wxEN85x/lANc2zq2GbgsJ2r3RZq10cOH+TaTmn0KLFfPOqoT4GoVAjABLgUulu2wR/fep1KyHxW7a1WLsj4dPaF8YNIDFroCzwMq4laCYIHKSwMPGfNij0Fz+crdwCpP4X5EgatlsC1LLphofAcwKx+dHAIwzf5kERPDIwieeeE6cKpovHErdaopCVFTWcWJUrNr91hehFb28jwwKp0UlIl5kJbJnwG+BQ5IJrEHeAtYKxmEbSeL3PBhU6tA/xU1c92FZfKHxt8dK/Ih7wNmgLeBm+T85cD3/Lci7JuOdQOmOX+yTACal1gvLzmv9Fiihq8NwB6VwkUFPixWqdg74itdfi4uANTc56qyAGiG7jjwk2f9zQYzxi+reFI9dwmwBnhddJ6LaZHVkWZ/VvxtKSpXoSorRY6P9ska8sCLpaxlCgAjDtYcJ8efA770cAX3l2n4hioQ7O+xBDFD/3Hxl/qZoYrmtp0txdENwFfAr8Av4p/XlVEHmpfZ4hkMummzUnS43OE+AqUzXXaCVfcrXQXGsOCKDN/VCybq/deAhTlgGN1X8xT5pQJxFfCzh3/rRr/p4LNNWBV6MCooe91P9+p5wDcqALQPQZuX3xcqVn1y9qzxO6PA04p1CQcXgYuujSUwLCirX+uEdRMypNoeUTixNGA32YQ5tyG5dqmrKy4HbV52oSTm7S5SsS/4/yycL5imk2YKgkmpy1RrpL7W9vB3er7jAHCf3OMU0tVSm0VDulIzF6AN+X2/Cj7QXpR4gVU5ifCXIJ8A52Qw5jTSedpNInyzshKz/xfpaoSgzMNX9+xiqRpH+C3W0axrAk+o+9WtzrEBWARcSzpxvsUa6pFkFBNl9n0auHHgIYl4PisA7OOfAxdZZa+8oqfr+CJh/gSwtASFYy8fVyNdb7LT6v3Ek3UR8JQk/+SkWXnvkrdiIDycoJimJ3kCxYi6dc0tSpYUrQBwse4z0mnKXn1soIoHh411nT6oDqyWIee7KNHWdXOkyzTq6p6VXDphXvoYYJlkCU2RCr+TrmhqyAeeBFwH3A2cK9fFntEtVsP+A+BBKR8ZdidU2K7k37kG3eYkIPwgldz5Dhlnl9j3AvdYTO4L22WBkhT4Lx/g7AVAr5BOXdoZSl9YVnagJ3o6qR7rIDEFrOxH1mlr9Kh0pCPwDOly2lEldQL61KYPsjJsL8LeAJyRIbb70t51lI66Ae5DlTZVWpp0aqspnnPNA26KdPWAZlzIANkY6X8j5rEwcUTgHVJiGslI8QbKVjpkSoJ79cB2AW5skPycT0XlkZxh+4f4yklHISFgaP+Ask6EdVOyEJN2LXXkw0PggL8BAzsrUkjS0GIAAAAASUVORK5CYII=);
+  --bg:#f2f2f7;--card:#fff;--tx:#000;--mu:#8e8e93;--ac:#007aff;--ac2:#e5f1ff;--bd:#e5e5ea;--red:#ff3b30;--grn:#34c759;
+  --glass-bg:rgba(255,255,255,.72);--glass-bd:rgba(255,255,255,.6);
+  --glass-sh:0 10px 30px rgba(0,0,0,.14),inset 0 .5px 0 rgba(255,255,255,.6);--glass-pill:rgba(0,122,255,.13);
+  box-sizing:border-box;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#000;--card:#1c1c1e;--tx:#fff;--mu:#98989f;--ac:#0a84ff;--ac2:#10273f;--bd:#38383a;--red:#ff453a;--grn:#30d158;
+    --glass-bg:rgba(28,28,30,.72);--glass-bd:rgba(255,255,255,.16);
+    --glass-sh:0 12px 32px rgba(0,0,0,.5),inset 0 .5px 0 rgba(255,255,255,.18);--glass-pill:rgba(10,132,255,.22);
+  }
+}
+html{background:var(--bg);width:100%;height:100%;min-height:100lvh;margin:0;padding:0;border:0;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;background:var(--bg);color:var(--tx);
+  font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;
+  position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;min-height:100lvh;padding:0;border:0;outline:0;border-radius:0;overflow:hidden;overscroll-behavior:none;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;
+  
+}
+input,select,textarea{-webkit-user-select:text;user-select:text}
+.rf{display:inline-block;width:.95em;height:.6em;background:currentColor;-webkit-mask:var(--rf) center/contain no-repeat;mask:var(--rf) center/contain no-repeat;margin-right:.18em}
+.grn{color:var(--grn)}
+.w{
+  max-width:560px;margin:0 auto;height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:0 max(16px,env(safe-area-inset-left,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.w::-webkit-scrollbar,::-webkit-scrollbar{display:none;width:0;height:0}
+.hdr{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -16px 8px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 8px}
+.hdr .pill{margin-top:0}
+.hdr h1{margin:6px 0 2px}
+.appic{position:absolute;right:16px;top:calc(10px + env(safe-area-inset-top,0px));height:calc(100% - 18px - env(safe-area-inset-top,0px));width:auto;max-width:30%;aspect-ratio:auto;object-fit:contain;object-position:right center;border-radius:12px}
+.hdr:has(.appic) h1,.hdr:has(.appic) .sub{padding-right:84px}
+.hdr .sub{margin-bottom:2px}
+h1{font-size:clamp(26px,8.4vw,34px);font-weight:800;letter-spacing:-.5px;margin:10px 0 2px}
+.sub{color:var(--mu);font-size:14px;margin-bottom:14px}
+.sh{font-size:13px;text-transform:uppercase;color:var(--mu);margin:22px 14px 8px;letter-spacing:.3px;font-weight:600}
+.l{background:var(--card);border-radius:14px;overflow:hidden}
+.l.vis{overflow:visible}
+.li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;min-height:48px;border-bottom:.5px solid var(--bd)}
+.li:last-child{border:0}
+.li.col{display:block}
+.li small,.mu{color:var(--mu);font-size:13px}
+.li>span:first-child{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
+.li>b{flex:none;white-space:nowrap}
+input,select{font:inherit;font-size:16px;color:var(--tx);background:transparent;border:0;outline:0;text-align:right;min-width:0;width:100%;-webkit-appearance:none;appearance:none}
+.li>input,.li>select{flex:1}
+.li>select{padding-right:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='13' viewBox='0 0 8 13'%3E%3Cpath d='M1 1l5 5.5L1 12' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right center}
+.pos{color:var(--grn);font-weight:700}.neg{color:var(--red);font-weight:700}
+.btn{display:block;width:100%;text-align:center;background:var(--ac);color:#fff;border:0;border-radius:12px;padding:15px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:opacity .12s,background .12s}
+.btn.sec{background:var(--ac2);color:var(--ac)}
+.btn.red{background:var(--red);color:#fff}
+button:active,.btn:active{opacity:.65}
+.li[onclick]:active{background:var(--bg)}
+.pill{background:var(--ac2);color:var(--ac);border:0;border-radius:8px;padding:7px 14px;min-height:34px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:opacity .12s,background .12s}
+.pill.g{background:transparent;color:var(--grn);box-shadow:inset 0 0 0 1.5px var(--grn)}
+.pill.r{background:none;color:var(--red)}
+.pill.solid{background:var(--ac);color:#fff}
+.x{background:none;border:0;color:var(--red);font-size:22px;padding:6px 8px;cursor:pointer}
+.sw{position:relative;width:51px;height:31px;flex:none;display:inline-block}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw i{position:absolute;inset:0;background:var(--bd);border-radius:99px;transition:.2s}
+.sw i:before{content:"";position:absolute;width:27px;height:27px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+i{background:var(--grn)}
+.sw input:checked+i:before{transform:translateX(20px)}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:2px;gap:2px}
+.seg button{flex:1;border:0;background:none;color:var(--tx);padding:7px 4px;border-radius:8px;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.seg button.on{background:var(--card);font-weight:700}
+.pk-dyn{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.nb{height:44px;border:0;border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb.on{background:var(--c);color:#fff}
+.dot{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.sdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.tabs{
+  position:absolute;left:14px;right:14px;bottom:calc(2px + env(safe-area-inset-bottom,0px) * .3);max-width:528px;margin:0 auto;
+  display:flex;align-items:center;gap:4px;background:var(--glass-bg);
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  border:.5px solid var(--glass-bd);border-radius:32px;box-shadow:var(--glass-sh);padding:5px 6px;z-index:10;
+}
+.tabs button{flex:1;background:none;border:0;border-radius:24px;color:var(--mu);font:inherit;font-size:10.5px;font-weight:600;padding:6px 2px;cursor:pointer;position:relative;transition:background .2s ease,color .2s ease}
+.tabs button span{display:flex;justify-content:center;margin-bottom:2px}
+.tabs button.on{color:var(--ac);background:var(--glass-pill)}
+.bg{position:absolute;top:2px;left:75%;background:var(--red);color:#fff;font-style:normal;font-size:10.5px;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+#fab{position:absolute;left:14px;right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px) * .3);max-width:528px;margin:0 auto;z-index:9}
+#fab .btn{padding:15px;font-size:17px;border-radius:26px;box-shadow:var(--sh2)}
+.w.nonav{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.w.fab-pad{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
+.hm{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.hm .hd{font-size:11px;color:var(--mu);text-align:center;font-weight:600}
+.hm .c{padding:0 1px;aspect-ratio:.82;border-radius:7px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.15;min-width:0;overflow:hidden}
+.hm .c i{font-style:normal;font-weight:700;opacity:1;white-space:nowrap;letter-spacing:-.3px}.hm .c b{font-size:10px;font-weight:600;opacity:.8}
+.mbar{display:flex;align-items:center;gap:8px;padding:6px 16px;cursor:pointer;font-size:13px}
+.mbar .t{flex:1;height:10px;border-radius:99px;background:var(--bg);overflow:hidden}.mbar .t span{display:block;height:100%;background:var(--ac);border-radius:99px}
+.mbar.on{background:var(--ac2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--bg);border-radius:99px;padding:3px 10px;font-size:13px;white-space:nowrap}
+.cp{background:var(--ac2);color:var(--ac);font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:6px}
+.row2{display:flex;gap:8px;margin-top:10px}.row2>*{flex:1;min-width:0}
+.tile{background:var(--card);border-radius:14px;padding:14px}.tile small{color:var(--mu);font-size:13px}.tile b{display:block;font-size:clamp(17px,5.6vw,22px);margin-top:2px;white-space:nowrap}
+.bd{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--ac2);color:var(--ac)}.bd.ok{background:transparent;color:var(--grn);box-shadow:inset 0 0 0 1.5px var(--grn)}.bd.no{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}.bd.pe{background:transparent;color:#ff9500;box-shadow:inset 0 0 0 1.5px #ff9500}
+.step{display:flex;align-items:center;gap:14px}.step b{font-size:24px;min-width:30px;text-align:center}.step .pill{min-width:44px;min-height:40px;font-size:20px}
+.fp{position:absolute;top:0;left:0;right:0;bottom:0;z-index:60;background:var(--bg);overflow:hidden}
+.fp .w{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.dd{display:none;position:absolute;left:8px;right:8px;top:100%;z-index:25;background:var(--card);border:.5px solid var(--bd);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.2);max-height:230px;overflow-y:auto;scrollbar-width:none}
+.dd::-webkit-scrollbar{display:none}
+.gst-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px;border-radius:14px;background:var(--card);border:1.5px solid var(--bd);
+  transition:border-color .2s,background .2s;
+}
+.gst-banner.on{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 7%,var(--card))}
+.gst-badge{display:inline-block;background:var(--grn);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.gst-badge.off{background:var(--mu)}
 
-        .status-badge {
-            font-size: 10px;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-weight: 700;
-            text-transform: uppercase;
-            border: 1px solid currentColor;
-        }
-    </style>
+/* PIN Auth Overlay */
+#auth-screen{
+  position:fixed;inset:0;z-index:90;background:var(--bg);
+  display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(32px + env(safe-area-inset-bottom,0px));
+}
+.auth-wrap{max-width:460px;width:100%;margin:0 auto}
+.pin-dots{display:flex;justify-content:center;gap:14px;min-height:20px;margin:6px 0 4px}
+.pin-dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--mu);display:block}
+.pin-dots i.on{background:var(--tx);border-color:var(--tx)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;max-width:290px;margin:16px auto 0}
+.kp button{aspect-ratio:1;border-radius:50%;border:0;background:var(--card);color:var(--tx);font:inherit;font-size:28px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 .5px var(--bd);transition:background .08s}
+.kp button:active{background:var(--ac2)}
+.kp button.ph{visibility:hidden;pointer-events:none}
+.kp button.dl{background:none;box-shadow:none;font-size:22px;color:var(--mu)}
+.user-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.user-tile{
+  background:var(--card);border:1.5px solid var(--bd);border-radius:14px;padding:12px 14px;
+  display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left;color:var(--tx);font:inherit;
+  transition:border-color .15s,background .15s,transform .1s;
+}
+.user-tile.sel{border-color:var(--ac);background:var(--ac2)}
+.user-tile:active{transform:scale(.98)}
+.pin-card{background:var(--card);border-radius:16px;padding:18px;margin-top:14px;border:1px solid var(--bd)}
+.pin-inp{
+  width:100%;text-align:center;font-size:24px;font-weight:700;letter-spacing:10px;
+  background:var(--bg);border-radius:12px;padding:12px;border:1.5px solid var(--bd);color:var(--tx);
+}
+.pin-inp:focus{border-color:var(--ac)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+#boot{position:fixed;inset:0;z-index:200;background:#fff;color:#214565;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-weight:600;text-align:center;padding:24px}
+#boot img{border-radius:22px;box-shadow:0 6px 20px rgba(33,69,101,.18)}
+/* ---- device friendly ---- */
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (hover:hover){.btn:hover{opacity:.9}.pill:hover{filter:brightness(.95)}.li[onclick]:hover,.chip:hover{background:var(--ac2)}.tabs button:hover{color:var(--ac)}}
+@media (min-width:700px){.w{max-width:720px}.tabs{max-width:600px}#fab{max-width:672px}.hm{gap:6px}.kp{max-width:320px}}
+@media (min-width:1100px){.w{max-width:860px}.tabs{max-width:640px}#fab{max-width:812px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ================= MODERN UI THEME (visual layer only) ================= */
+:root{--bg:#f4f5fb;--card:#fff;--tx:#14142b;--mu:#7a7a92;--ac:#5b5bf0;--ac2:#ececff;--bd:#e8e8f2;--red:#f0436a;--grn:#12b886;--bar:rgba(255,255,255,.8);--glass-bg:rgba(255,255,255,.78);--glass-bd:rgba(255,255,255,.7);--glass-sh:0 12px 36px rgba(60,60,140,.18),inset 0 .5px 0 rgba(255,255,255,.8);--glass-pill:rgba(91,91,240,.14);--sh1:0 1px 2px rgba(30,30,80,.05),0 4px 14px rgba(30,30,80,.06);--sh2:0 8px 28px rgba(91,91,240,.28);--grad:linear-gradient(135deg,#6a6af7,#8b5cf6);--r:20px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b12;--card:#16161f;--tx:#f3f3fb;--mu:#9a9ab2;--ac:#8484ff;--ac2:#232345;--bd:#262634;--red:#ff5c7f;--grn:#2bd9a0;--bar:rgba(22,22,31,.8);--glass-bg:rgba(24,24,34,.74);--glass-bd:rgba(255,255,255,.1);--glass-sh:0 14px 36px rgba(0,0,0,.55),inset 0 .5px 0 rgba(255,255,255,.12);--glass-pill:rgba(132,132,255,.2);--sh1:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);--sh2:0 8px 28px rgba(132,132,255,.25)}}
+body{font-family:ui-rounded,"SF Pro Rounded","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;background:var(--bg);letter-spacing:-.005em}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(520px 320px at 85% -5%,rgba(139,92,246,.16),transparent 70%),radial-gradient(460px 300px at -10% 8%,rgba(91,91,240,.12),transparent 70%);z-index:-1}
+h1{font-weight:800;letter-spacing:-.8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:fit-content;max-width:100%}
+.sub{font-size:14px;color:var(--mu);font-weight:500}
+.sh{font-size:12px;font-weight:700;letter-spacing:.8px;color:var(--mu);margin:24px 16px 8px}
+.hdr{background:linear-gradient(var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* cards */
+.l,.item,.tile,.gcard,.sk>div,.gcell,.mnav,.bal div,.hm-box{border-radius:var(--r);box-shadow:var(--sh1);border:.5px solid var(--bd)}
+.l{border-radius:var(--r)}.item{padding:14px 16px;margin-bottom:12px}
+.li{padding:14px 18px;min-height:52px;border-bottom:.5px solid var(--bd)}
+.li[onclick]:active,.gcard:active,.item:active{transform:scale(.985)}
+.l,.item,.gcard,.tile{transition:transform .15s,box-shadow .2s}
+.tile b,.bal b{font-weight:800}
+.tile{padding:16px}
+.pos{color:var(--grn)}
+/* buttons */
+.btn{background:var(--grad);border-radius:16px;padding:16px;font-weight:700;letter-spacing:.1px;box-shadow:var(--sh2)}
+.btn.sec{background:var(--ac2);color:var(--ac);box-shadow:none}
+.btn.red{background:var(--red);box-shadow:0 8px 24px rgba(240,67,106,.28)}
+.pill{border-radius:99px;font-weight:700;padding:7px 15px}
+.pill.solid,.pill.g{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(91,91,240,.28)}
+.pill.g{background:var(--grn);box-shadow:0 4px 14px rgba(18,184,134,.28)}
+.pill.paid-on{background:var(--grn)}
+.x{opacity:.85}
+.fabx{background:var(--grad);box-shadow:var(--sh2);border-radius:99px}
+#fab{background:none;box-shadow:none}
+/* inputs */
+.item .t input.pr,.sp input,.ch-i input{background:var(--bg);border-radius:14px}
+input:focus,select:focus{color:var(--tx)}
+.seg{background:var(--bg);border-radius:14px;padding:3px;border:.5px solid var(--bd)}
+.seg button{border-radius:11px;padding:8px 4px;font-weight:600;color:var(--mu)}
+.seg button.on{background:var(--card);color:var(--tx);box-shadow:0 2px 8px rgba(30,30,80,.14)}
+.sw i{background:#d9d9e6}.sw input:checked+i{background:var(--grad)}
+@media (prefers-color-scheme:dark){.sw i{background:#34344a}}
+.chip{background:var(--ac2);color:var(--ac);font-weight:600}
+.cp,.bd{background:var(--ac2);color:var(--ac)}
+.bd.ok{background:var(--grn)}
+/* avatars & pickers */
+.av span{width:46px;height:46px;border-width:2px;box-shadow:var(--sh1)}
+.av.on span{box-shadow:0 6px 16px color-mix(in srgb,var(--c) 45%,transparent);transform:scale(1.08)}
+.dot{box-shadow:0 4px 12px color-mix(in srgb,var(--c) 40%,transparent)}
+.pg{background:var(--bg);border-radius:18px;padding:8px 4px}
+.nb{border-radius:12px;background:var(--bg);border:.5px solid var(--bd)}
+/* bottom nav */
+.tabs{border-radius:32px;padding:8px 6px;gap:2px}
+.tabs button{border-radius:22px;padding:10px 2px;font-weight:600;transition:background .2s,color .2s}
+.tabs button.on{color:var(--ac);background:var(--glass-pill)}
+.bg{background:var(--red)}
+/* bars, progress, charts */
+.pb{height:8px;border-radius:99px}.pb i{border-radius:99px;background:var(--c,var(--grad))}
+.mb i{border-radius:8px}.mb.on i{background:var(--grad)}
+.cp-bar{height:12px;border-radius:99px}
+.hm-cell{border-radius:11px}.hm-mcell{border-radius:9px}
+.hm-lp.on{border-color:var(--ac)}
+/* game screens */
+.tm>div,.gs>div,.live button{border-radius:20px;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.tm .tgirl,.gs .tgirl{background:linear-gradient(135deg,#ff4fa3,#ff2d7a)}.tm .tboy,.gs .tboy{background:linear-gradient(135deg,#3b9bff,#5b5bf0)}
+.gcard{padding:18px;border-radius:22px}
+.win{border-radius:22px;background:linear-gradient(135deg,#12b886,#0ca678);box-shadow:0 10px 26px rgba(18,184,134,.3)}
+.gcell.champ{border-color:var(--grn)}
+/* keypad / login */
+.kp button{border-radius:50%;height:68px;width:68px;margin:0 auto;box-shadow:var(--sh1);font-weight:600;font-size:24px;border:.5px solid var(--bd)}
+.kp{gap:12px;max-width:280px}
+.dots i{border-color:var(--ac);width:15px;height:15px}.dots i.on{background:var(--grad);border-color:transparent}
+/* overlays, chat */
+.ov,.sheet,#gameov,#chatov,#perov,.fp{background:var(--bg)}
+.ch-h,.ch-i,.ons{background:var(--glass-bg);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-color:var(--bd)}
+.b{border-radius:20px;box-shadow:var(--sh1);padding:9px 14px}
+.b.me{background:var(--grad)}
+.b.gnb,.b.gnb.me{border-radius:20px}
+.pp{box-shadow:var(--sh1)}
+.dd{border-radius:16px;box-shadow:0 16px 40px rgba(30,30,80,.22)}
+.rxp{border-radius:24px}.rxc{border-radius:14px}
+.od.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--grn) 28%,transparent)}
+
+
+/* status chips: same size & shape as action pills (e.g. "View details") */
+.bd{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:7px 14px;border-radius:99px;font:inherit;font-size:14px;font-weight:700;line-height:1.1;white-space:nowrap;box-shadow:none;border:0;background:var(--ac2);color:var(--ac)}
+.bd::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.bd.ok{background:color-mix(in srgb,var(--grn) 16%,transparent);color:var(--grn);box-shadow:none}
+.bd.no{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red);box-shadow:none}
+.bd.pe{background:color-mix(in srgb,#ff9500 17%,transparent);color:#e58600;box-shadow:none}
+@media (prefers-color-scheme:dark){.bd.pe{color:#ffb340}}
+.bd.sm{min-height:0;padding:2px 9px;font-size:12px;gap:0}.bd.sm::before{display:none}
+.bd.sm.ok{background:var(--grn);color:#fff}
+.li .stk{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.li .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+
+/* ================= POLISH LAYER: every screen ================= */
+html{scroll-behavior:smooth}
+/* motion: screens & sheets ease in */
+@keyframes sm-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sm-fade{from{opacity:0}to{opacity:1}}
+@keyframes sm-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* headers & section titles */
+.hdr{padding-bottom:10px}
+.hdr .pill{margin-bottom:2px}
+.sh{margin:26px 18px 10px}
+/* cards & rows */
+.l{border-radius:20px}
+.li{gap:14px;padding:15px 18px;min-height:56px}
+.li>span:first-child b{font-weight:700}
+.li:focus-within:not(.col){background:color-mix(in srgb,var(--ac) 6%,transparent)}
+.li[onclick]{cursor:pointer;transition:background .15s,transform .12s}
+.li.mu,.l>.mu{text-align:center;justify-content:center;padding:26px 18px;line-height:1.5}
+.li small{line-height:1.35}
+.tile{border-radius:20px;padding:16px 18px}
+.tile small{font-weight:600;letter-spacing:.2px}
+/* buttons: bigger, clearer, tactile */
+.btn{min-height:52px;font-size:16.5px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,opacity .12s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.sec{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 22%,transparent)}
+.pill{transition:transform .12s,opacity .12s,filter .12s}
+.pill:active{transform:scale(.95)}
+.pill.r{background:color-mix(in srgb,var(--red) 11%,transparent)}
+.row2{gap:10px}
+/* inputs */
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--mu) 70%,transparent)}
+.li>input,.li>select{font-weight:600}
+.seg{border-radius:16px;padding:4px}
+.seg button{min-height:38px;transition:background .18s,color .18s,box-shadow .18s}
+.chip{padding:5px 12px;border-radius:99px;font-size:13px}
+.chips{gap:8px}
+/* avatars */
+.dot{width:38px;height:38px;font-size:15px;font-weight:800;letter-spacing:.2px}
+.dot.lg{width:52px;height:52px;font-size:19px}
+.cp{padding:2px 9px;border-radius:99px;font-weight:700}
+/* bottom bar */
+.tabs{padding:6px;gap:4px;border-radius:30px}
+.tabs button{font-size:11px;font-weight:700;padding:8px 2px;border-radius:24px;letter-spacing:.2px}
+.tabs button.on{background:var(--glass-pill);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ac) 25%,transparent)}
+.tabs button:active{transform:scale(.95)}
+.bg{box-shadow:0 0 0 2px var(--card)}
+#fab .btn{min-height:54px;border-radius:99px;font-size:17px}
+/* sheets / dialogs */
+#dlgov .fp{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.dd{border-radius:18px}
+/* toggles */
+.sw{transform-origin:right center}
+/* scroll feel */
+.w{scroll-padding-top:90px}
+/* ---------- login ---------- */
+#auth-screen{background:var(--bg);align-items:center}
+#auth-screen::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(520px 360px at 90% -5%,rgba(139,92,246,.18),transparent 70%),radial-gradient(480px 320px at -10% 10%,rgba(91,91,240,.14),transparent 70%)}
+.auth-wrap{position:relative;margin:auto;padding:8px 0 16px}
+.auth-brand{text-align:center;margin:6px 0 22px}
+.auth-brand img{display:block;margin:0 auto 12px;border-radius:20px;box-shadow:0 10px 28px rgba(60,60,140,.28)}
+.auth-brand h1{margin:0 auto 6px;font-size:clamp(28px,9vw,36px)}
+.auth-brand .sub{max-width:320px;margin:0 auto;line-height:1.45}
+.user-grid{margin-top:0;gap:10px;max-height:236px;overflow-y:auto;padding:2px;scrollbar-width:none}
+.user-grid::-webkit-scrollbar{display:none}
+.user-tile{border-radius:18px;padding:11px 12px;min-height:60px;border-width:1.5px;box-shadow:var(--sh1,none)}
+.user-tile .un{font-weight:700;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-tile.sel{border-color:var(--ac);background:var(--ac2);box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 25%,transparent)}
+.pin-card{border-radius:24px;padding:20px 18px 18px;margin-top:16px;border:.5px solid var(--bd);box-shadow:var(--sh2,0 10px 30px rgba(60,60,140,.12))}
+.pin-who{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.pin-dots{gap:16px;margin:8px 0 6px;min-height:22px}
+.pin-dots i{width:15px;height:15px;border-width:2px;border-color:var(--ac);transition:background .12s,transform .12s}
+.pin-dots i.on{background:var(--grad,var(--ac));border-color:transparent;transform:scale(1.12)}
+.pin-err{font-size:13.5px;font-weight:600;margin-top:6px;text-align:center;min-height:20px;color:var(--red)}
+.pin-err:not(:empty){animation:sm-shake .35s}
+.kp{gap:12px 20px;max-width:300px;margin-top:12px}
+.kp button{background:var(--bg);box-shadow:none;border:.5px solid var(--bd);font-weight:600;transition:transform .1s,background .15s}
+.kp button:active{transform:scale(.92);background:var(--ac2)}
+.kp button.dl{background:none;border:0}
+/* loading screen */
+#boot{background:var(--bg,#fff);color:var(--tx,#214565)}
+#boot::after{content:"";width:26px;height:26px;border-radius:50%;border:3px solid color-mix(in srgb,var(--ac,#5b5bf0) 22%,transparent);border-top-color:var(--ac,#5b5bf0);animation:sm-spin .8s linear infinite;order:3}
+@keyframes sm-spin{to{transform:rotate(360deg)}}
+
+/* ================= DESKTOP LAYOUT ================= */
+html,body{overflow:hidden;touch-action:auto}
+body{-webkit-user-select:text;user-select:text;font-size:16px}
+body:before{background:radial-gradient(900px 500px at 90% -10%,rgba(139,92,246,.14),transparent 70%),radial-gradient(800px 480px at 10% 0%,rgba(91,91,240,.10),transparent 70%)}
+::-webkit-scrollbar{display:block;width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--mu) 40%,transparent);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+.w{scrollbar-width:thin}
+/* sidebar */
+#nav.tabs{position:fixed;left:0;top:0;bottom:0;right:auto;width:256px;max-width:none;margin:0;border-radius:0;border:0;border-right:.5px solid var(--bd);box-shadow:none;padding:22px 14px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;z-index:20}
+#nav .brand{display:flex;align-items:center;gap:12px;padding:4px 10px 22px;font-size:20px;font-weight:800;letter-spacing:-.4px}
+#nav .brand img{width:38px;height:38px;border-radius:11px;box-shadow:var(--sh1)}
+#nav .brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#nav .nl{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--mu);padding:14px 12px 6px;text-transform:uppercase}
+#nav.tabs button{flex:none;display:flex;align-items:center;gap:12px;text-align:left;font-size:15px;font-weight:600;padding:11px 14px;border-radius:14px;letter-spacing:0}
+#nav.tabs button span{margin:0;display:flex}
+#nav.tabs button.on{background:var(--ac2);color:var(--ac);box-shadow:none}
+#nav.tabs button:hover{background:var(--bg);color:var(--tx)}#nav.tabs button.on:hover{background:var(--ac2);color:var(--ac)}
+#nav .bg{position:static;margin-left:auto}
+#nav .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:var(--bg);font-weight:700;font-size:14px}
+#nav .me small{display:block;color:var(--mu);font-weight:500;font-size:12px}
+#nav .me .dot{width:34px;height:34px;font-size:13px}
+#fab{display:none}
+/* main */
+#v.w{position:absolute;left:256px;right:0;top:0;bottom:0;width:auto;max-width:none;margin:0;height:100%;padding:0 48px 64px}
+#v.w.fab-pad,#v.w.nonav{padding-bottom:64px}
+#v.w>*{width:100%;max-width:1040px;margin-left:auto;margin-right:auto}
+#v .hdr{margin:0 auto 12px;padding:30px 0 14px;max-width:1040px}
+h1{font-size:34px}
+.appic{display:none}
+.hdr:has(.appic) h1,.hdr:has(.appic) .sub{padding-right:0}
+.hdr .pill{margin-bottom:6px}
+.row2{gap:16px}.tile b{font-size:28px}.tile{padding:20px 22px}
+.pk-dyn{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.hm .c{aspect-ratio:1.1}
+.l{margin-bottom:4px}
+.li{cursor:default}.li[onclick]{cursor:pointer}.li[onclick]:hover{background:color-mix(in srgb,var(--ac) 5%,transparent)}
+.btn{width:auto;display:inline-flex;min-width:240px}
+.btn.sec,.btn.red,.btn{max-width:100%}
+div>.btn:only-child{display:flex;width:100%}
+.btn,.pill,.nb,.seg button,.user-tile{cursor:pointer}
+/* panels as centered modals */
+#ovl .fp,#dlgov .fp{position:fixed;inset:0;z-index:60;background:rgba(14,14,30,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:32px;animation:sm-fade .15s}
+#ovl .fp .w,#dlgov .fp .w{background:var(--bg);width:100%;max-width:760px;height:auto;max-height:calc(100vh - 64px);margin:0;border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.35);padding:0 30px 30px;border:.5px solid var(--bd);animation:sm-up .2s}
+#ovl .fp .w>*,#dlgov .fp .w>*{max-width:none}
+#dlgov .fp .w{max-width:480px}
+#ovl .hdr,#dlgov .hdr{position:sticky;top:0;margin:0 -30px 8px;padding:24px 30px 12px}
+/* login */
+#auth-screen .auth-wrap{max-width:560px}
+.user-grid{grid-template-columns:repeat(3,1fr);max-height:none}
+@media (max-width:1000px){#nav.tabs{width:84px}#nav .brand span,#nav .nl,#nav .me div,#nav.tabs button b{display:none}#nav.tabs button{justify-content:center}#v.w{left:84px;padding:0 24px 64px}#nav .bg{position:absolute;top:4px;right:10px}}
+
+/* ===== desktop-only refinements ===== */
+html,body{min-height:0;height:100%}
+body{font-size:15px;line-height:1.4}
+.kbd,kbd{font:600 11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border:.5px solid var(--bd);border-bottom-width:1.5px;border-radius:6px;padding:1px 6px;color:var(--mu);background:var(--bg)}
+.btn .kbd{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.35);color:#fff}
+#nav kbd{margin-left:auto}#nav .bg+kbd,#nav kbd+.bg{margin-left:8px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}
+#v.w>*{max-width:920px}
+#v[data-tab=dash].w>*{max-width:1320px}
+#v[data-tab=owes].w>*,#v[data-tab=hist].w>*,#v[data-tab=admin].w>*{max-width:1100px}
+#v[data-tab=new].w>*{max-width:1000px}
+#v[data-tab=people].w>*{max-width:900px}
+#v .row2 .tile b{font-size:30px}
+#v[data-tab=dash] .row2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.l{margin-bottom:6px}
+.btn{min-width:0}
+.pin-card{max-width:420px;margin-left:auto;margin-right:auto}
+#ovl .fp .w{max-width:880px}
+.li{transition:background .12s}
+button,.pill,.btn,select,.nb,.user-tile,.chip[onclick]{cursor:pointer}
+.pill:hover,.btn.sec:hover,.nb:hover{filter:brightness(.96)}
+.btn:active,.pill:active,.li[onclick]:active{transform:none}
+@media (max-width:1100px){#v[data-tab=dash] .cols{grid-template-columns:1fr}}
+@media (max-width:1000px){#nav.tabs{width:256px}#nav .brand span,#nav .nl,#nav .me div,#nav.tabs button b{display:revert}#nav.tabs button{justify-content:flex-start}#v.w{left:256px;padding:0 48px 64px}}
+</style>
 </head>
-<body class="bg-[#ffffff] text-slate-900 flex h-screen overflow-hidden">
+<body>
+<div id="boot"><img src="./icon-192.png" alt="" width="96" height="96"><div id="boot-msg">Loading SplitMate…</div></div>
+<script>setTimeout(function(){var m=document.getElementById("boot-msg");if(m&&document.getElementById("boot"))m.textContent="Can\u2019t connect. Check your internet connection and reload.";},9000);</script>
+<div class="w" id="v"></div>
+<div id="fab"></div>
+<div class="tabs" id="nav"></div>
+<div id="ovl"></div>
+<div id="dlgov"></div>
+<div id="auth-screen"></div>
 
-    <aside class="w-72 bg-slate-50 border-r border-slate-200 flex flex-col">
-        <div class="p-8">
-            <div class="flex items-center gap-2 mb-8">
-                <div class="w-8 h-8 bg-indigo-600 rounded flex items-center justify-center text-white font-black text-xl">S</div>
-                <h1 class="font-extrabold text-xl tracking-tighter italic">SRD/ADMIN</h1>
-            </div>
-            
-            <nav class="space-y-1">
-                <button id="btn-incoming" onclick="switchTab('incoming')" class="nav-link active w-full flex items-center gap-3 px-4 py-3 rounded-md text-sm font-semibold text-slate-600 transition">
-                    <span>Active Requests</span>
-                </button>
-                <button id="btn-master" onclick="switchTab('master')" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-md text-sm font-semibold text-slate-600 transition">
-                    <span>Stock Inventory</span>
-                </button>
-            </nav>
-        </div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-        <div class="mt-auto p-8 border-t border-slate-200">
-            <button id="logout-btn" class="w-full text-left text-xs font-bold text-red-500 uppercase tracking-widest hover:opacity-70">
-                Terminate Session
-            </button>
-        </div>
-    </aside>
+/* ==========================================================================
+   1. FIREBASE INITIALIZATION
+   ========================================================================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyBHlZBWP1wQm_4GXwkc4aW02JSfucEKoTk",
+  authDomain: "thila-island-resort-and-spa.firebaseapp.com",
+  projectId: "thila-island-resort-and-spa",
+  storageBucket: "thila-island-resort-and-spa.firebasestorage.app",
+  messagingSenderId: "553790393300",
+  appId: "1:553790393300:web:7a943f51b24217a8be2441",
+  measurementId: "G-H23W0TDETH",
+  databaseURL: "https://thila-island-resort-and-spa-default-rtdb.firebaseio.com/"
+};
 
-    <main class="flex-1 flex flex-col">
-        
-        <section id="view-incoming" class="flex-1 flex flex-col overflow-hidden">
-            <header class="h-20 border-b border-slate-200 flex items-center justify-between px-10">
-                <h2 class="text-xs font-extrabold uppercase tracking-[0.2em] text-slate-400">Incoming Requisitions</h2>
-                <input type="text" placeholder="Search Database..." class="w-72 bg-slate-50 border border-slate-200 rounded-md px-4 py-2 text-xs focus:ring-1 focus:ring-indigo-500 outline-none">
-            </header>
-            
-            <div id="prf-container" class="flex-1 overflow-y-auto p-10 space-y-2">
-                </div>
-        </section>
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
 
-        <section id="view-master" class="hidden flex-1 flex flex-col overflow-hidden">
-            <header class="h-20 border-b border-slate-200 flex items-center justify-between px-10">
-                <h2 class="text-xs font-extrabold uppercase tracking-[0.2em] text-slate-400">Master Stock Control</h2>
-                <button class="bg-black text-white text-[10px] font-bold px-6 py-2.5 rounded shadow-sm uppercase tracking-widest hover:bg-slate-800">Add SKU</button>
-            </header>
-            
-            <div class="flex-1 overflow-y-auto p-10">
-                <div class="border border-slate-200 rounded-lg overflow-hidden">
-                    <table class="w-full text-left text-sm">
-                        <thead class="bg-slate-50 border-b border-slate-200">
-                            <tr class="text-[10px] font-black uppercase text-slate-500 tracking-widest">
-                                <th class="p-5">UID</th>
-                                <th class="p-5">Item Name</th>
-                                <th class="p-5">Stock Level</th>
-                                <th class="p-5">Unit</th>
-                                <th class="p-5 text-right">Settings</th>
-                            </tr>
-                        </thead>
-                        <tbody id="master-stock-body" class="divide-y divide-slate-100"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-    </main>
+/* Phone notifications (Cloudflare Worker). Fill these in after deploying worker.js — see setup notes. */
+const PUSH_API = "https://splitmate-push.sa-noo12247.workers.dev/";          // e.g. "https://splitmate-push.your-name.workers.dev"
+const VAPID_PUBLIC_KEY = "BNDGrYXW5caL0OIeB9cZ69w8faew5TShc1OsxTVedmZjO3x6MuF82p-qoTvjLZy7USliBTdK1RY983SS--AC0ks";  // public key from: npx web-push generate-vapid-keys
 
-    <div id="update-modal" class="hidden fixed inset-0 z-[100] bg-slate-900/40 backdrop-blur-[2px] flex items-center justify-center">
-        <div class="bg-white w-full max-w-3xl h-[80vh] flex flex-col shadow-2xl rounded-lg border border-slate-200 animate-slide">
-            <div class="p-10 border-b border-slate-100 flex justify-between items-center">
-                <div>
-                    <span id="m-prf-no" class="text-3xl font-black tracking-tighter">PRF-XXXX</span>
-                    <p id="m-prf-meta" class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-2"></p>
-                </div>
-                <button onclick="closeModal()" class="w-10 h-10 flex items-center justify-center hover:bg-slate-100 rounded-full">✕</button>
-            </div>
-            
-            <div class="flex-1 flex overflow-hidden">
-                <div id="m-item-list" class="w-1/2 p-10 overflow-y-auto border-r border-slate-100 space-y-4"></div>
-                
-                <div class="w-1/2 flex flex-col">
-                    <div id="m-remarks" class="flex-1 p-10 overflow-y-auto text-xs space-y-4"></div>
-                    <div class="p-6 bg-slate-50 border-t border-slate-100 flex gap-2">
-                        <input type="text" id="m-new-remark" placeholder="Internal Note..." class="flex-1 p-3 border border-slate-200 rounded text-xs outline-none focus:border-indigo-500">
-                        <button id="m-send-btn" class="bg-indigo-600 text-white px-4 rounded font-bold text-xs uppercase">Send</button>
-                    </div>
-                </div>
-            </div>
+/* ==========================================================================
+   2. FIXED USERS & PIN AUTHENTICATION
+   ========================================================================== */
+const PALETTE = [
+  "#007aff", "#ff9500", "#34c759", "#af52de", "#ff2d92",
+  "#30b0c7", "#ff3b30", "#5856d6", "#00c7be", "#a2845e"
+];
 
-            <div class="p-6 bg-white border-t border-slate-200 flex gap-4">
-                <button onclick="updateGlobalStatus('In-Progress')" class="flex-1 border border-amber-500 text-amber-600 font-bold py-3 rounded text-[10px] uppercase tracking-widest hover:bg-amber-50 transition">Mark Progress</button>
-                <button onclick="updateGlobalStatus('Delivered')" class="flex-1 bg-emerald-600 text-white font-bold py-3 rounded text-[10px] uppercase tracking-widest hover:bg-emerald-700 transition shadow-lg shadow-emerald-100">Release items</button>
-            </div>
-        </div>
+const FIXED_USERS = [
+  { id: 1, name: "Miu", color: PALETTE[0], defaultPin: "1234" },
+  { id: 2, name: "Shaheer", color: PALETTE[1], defaultPin: "1234" },
+  { id: 3, name: "Ameer", color: PALETTE[2], defaultPin: "1234" },
+  { id: 4, name: "Hammadh", color: PALETTE[3], defaultPin: "1234" },
+  { id: 5, name: "Mahil", color: PALETTE[4], defaultPin: "1234" },
+  { id: 6, name: "Wisham", color: PALETTE[5], defaultPin: "1234" },
+  { id: 7, name: "Prasad", color: PALETTE[6], defaultPin: "1234" },
+  { id: 8, name: "Kuday", color: PALETTE[7], defaultPin: "1234" },
+  { id: 9, name: "Muneef", color: PALETTE[8], defaultPin: "1234" },
+  { id: 10, name: "Alyan", color: PALETTE[9], defaultPin: "1234" }
+];
+
+function normalizePin(val, fallback) {
+  const s = val !== undefined && val !== null ? String(val).trim() : "";
+  return /^\d{4,6}$/.test(s) ? s : fallback;
+}
+
+const ADMIN_ID = 1; // Miu is the admin
+const isAdmin = () => currentUserId === ADMIN_ID;
+
+function buildCanonicalPeople(existingPeople) {
+  const existing = Array.isArray(existingPeople) ? existingPeople.filter(Boolean) : [];
+  const fixed = FIXED_USERS.map((u, idx) => {
+    const match = existing.find(p => Number(p.id) === u.id || String(p.name || "").trim().toLowerCase() === u.name.toLowerCase());
+    return {
+      id: u.id,
+      name: u.name,
+      color: (match && match.color) || PALETTE[idx % PALETTE.length],
+      pin: normalizePin(match && match.pin, u.defaultPin),
+      acct: String((match && match.acct) || "").slice(0, 40),
+      phone: String((match && match.phone) || "").slice(0, 25),
+      ...(match && match.mustChange ? { mustChange: true } : {})
+    };
+  });
+  const fixedIds = new Set(FIXED_USERS.map(u => u.id));
+  const names = new Set(FIXED_USERS.map(u => u.name.toLowerCase()));
+  const seen = new Set();
+  const extras = [];
+  existing.forEach(p => {
+    const id = Number(p.id), name = String(p.name || "").trim().slice(0, 30);
+    if (!id || fixedIds.has(id) || seen.has(id) || !name || names.has(name.toLowerCase())) return;
+    seen.add(id); names.add(name.toLowerCase());
+    extras.push({
+      id, name,
+      color: p.color || PALETTE[(FIXED_USERS.length + extras.length) % PALETTE.length],
+      pin: normalizePin(p.pin, "1234"),
+      acct: String(p.acct || "").slice(0, 40),
+      phone: String(p.phone || "").slice(0, 25),
+      ...(p.mustChange ? { mustChange: true } : {})
+    });
+  });
+  return fixed.concat(extras);
+}
+
+let currentUserId = (() => {
+  try { const v = Number(localStorage.getItem("splitmate_user")); return v > 0 ? v : null; }
+  catch (e) { return null; }
+})();
+let selectedAuthUserId = FIXED_USERS[0].id;
+let authPinInput = "";
+let authError = "";
+let lastRenderedAuthUserId = null;
+
+/* ==========================================================================
+   3. APP STATE & FIREBASE SYNC
+   ========================================================================== */
+const GST_RATE = 8;
+
+let S = {
+  people: buildCanonicalPeople([]),
+  bills: [],
+  payments: [],
+  log: [],
+  settings: {
+    defaultGst: true,
+    theme: "auto"
+  }
+};
+
+let tab = "dash";
+let tripFilter = "All";
+let histQuery = "";
+let openBillId = null;
+let sheet = null;
+let D = null;
+
+const ZOOMS = [["0.9", "Small"], ["1", "Default"], ["1.15", "Large"], ["1.3", "XL"]];
+let zoomLv = (() => {
+  try { const v = localStorage.getItem("splitmate_zoom"); return ZOOMS.some(z => z[0] === v) ? v : "1"; }
+  catch (e) { return "1"; }
+})();
+function applyZoom() { document.documentElement.style.setProperty("--zm", zoomLv); }
+window.setZoom = function(z) {
+  if (!ZOOMS.some(x => x[0] === String(z))) return;
+  zoomLv = String(z);
+  try { localStorage.setItem("splitmate_zoom", zoomLv); } catch (e) {}
+  applyZoom();
+  render();
+};
+
+function applyTheme() {
+  document.documentElement.removeAttribute("data-theme");
+}
+
+let loaded = false;
+const hideBoot = () => { const b = document.getElementById("boot"); if (b) b.remove(); };
+
+function saveState() {
+  if (!loaded) { showNotice("Still connecting to the server. Please try again in a moment.", "Not connected"); return; }
+  S.people = buildCanonicalPeople(S.people);
+  set(ref(db, "splitmate/state"), S).catch(err => {
+    console.error("Firebase sync error:", err);
+    showNotice("Could not sync changes to Firebase: " + err.message, "Sync Error");
+  });
+}
+
+function logAct(text) {
+  S.log = S.log || [];
+  S.log.unshift({ at: Date.now(), by: currentUserId, text });
+  if (S.log.length > 400) S.log.length = 400;
+}
+const liveBills = () => S.bills.filter(b => !b.delReq);
+const toArr = v => Array.isArray(v) ? v : (v && typeof v === "object" ? Object.values(v) : []);
+const stateRef = ref(db, "splitmate/state");
+onValue(stateRef, (snap) => {
+  const val = snap.val();
+  loaded = true;
+  if (val && typeof val === "object") {
+    const incomingPeople = Array.isArray(val.people) ? val.people : [];
+    const canonical = buildCanonicalPeople(incomingPeople);
+    const needsSeed = incomingPeople.length !== canonical.length ||
+      canonical.some((u, i) => !incomingPeople[i] || incomingPeople[i].name !== u.name || !/^\d{4,6}$/.test(String(incomingPeople[i].pin || "")));
+
+    S.people = canonical;
+    S.bills = toArr(val.bills);
+    S.payments = toArr(val.payments);
+    S.log = toArr(val.log);
+    S.settings = Object.assign({ defaultGst: true, theme: "auto" }, val.settings || {});
+    applyTheme();
+    if (currentUserId !== null && !S.people.some(p => p.id === currentUserId)) {
+      currentUserId = null;
+      try { localStorage.removeItem("splitmate_user"); } catch (e) {}
+    }
+    if (!D) D = blankBill();
+    if (needsSeed) {
+      saveState();
+    }
+  } else {
+    S.people = buildCanonicalPeople([]);
+    saveState();
+  }
+  render({ fromRemote: true });
+  hideBoot();
+});
+
+/* ==========================================================================
+   4. UTILITIES & FORMATTING
+   ========================================================================== */
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const f = n => {
+  n = Math.abs(n) < 0.005 ? 0 : +n;
+  return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+};
+const r2 = x => Math.round((+x || 0) * 100) / 100;
+const sum = a => a.reduce((x, y) => x + (+y || 0), 0);
+const cl = o => JSON.parse(JSON.stringify(o));
+const mh = x => `<span class="rf"></span>${f(x)}`;
+
+function ldate(d) {
+  d = d || new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+const today = () => ldate();
+
+const dayLabel = d => {
+  const y = new Date();
+  y.setDate(y.getDate() - 1);
+  if (d === ldate()) return "Today";
+  if (d === ldate(y)) return "Yesterday";
+  const dt = new Date(d + "T00:00:00");
+  return isNaN(dt) ? d : dt.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+};
+
+const shortDate = d => {
+  const t = new Date(d + "T00:00:00");
+  return isNaN(t) ? d : t.toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
+};
+
+function nextId(list) {
+  return Math.max(Date.now(), ...list.map(x => (+x.id || 0) + 1));
+}
+
+function getPerson(id) {
+  return S.people.find(p => p.id === id) || { id, name: "Member", color: "#8e8e93", pin: "1234" };
+}
+
+function initials(name) {
+  const parts = String(name || "?").trim().split(/\s+/);
+  return parts.length > 1
+    ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+    : parts[0].slice(0, 2).toUpperCase();
+}
+
+function scrollTopMain() {
+  const el = document.getElementById("v");
+  if (el) el.scrollTop = 0;
+}
+
+/* ==========================================================================
+   5. AUTH SCREEN & PIN HANDLERS
+   ========================================================================== */
+window.selectAuthUser = function(id) {
+  selectedAuthUserId = id;
+  authPinInput = "";
+  authError = "";
+  lastRenderedAuthUserId = null;
+  renderAuth();
+  setTimeout(() => {
+    const inp = document.getElementById("auth-pin-inp");
+    if (inp) inp.focus();
+  }, 50);
+};
+
+window.submitPinLogin = function() {
+  const inpEl = document.getElementById("auth-pin-inp");
+  const liveVal = inpEl ? inpEl.value : authPinInput;
+  const user = S.people.find(p => p.id === selectedAuthUserId);
+  if (!user) {
+    authError = "Please select a user.";
+    lastRenderedAuthUserId = null;
+    renderAuth();
+    return;
+  }
+  const entered = String(liveVal || "").trim();
+  const expected = normalizePin(user.pin, "1234");
+  if (!entered) {
+    authError = "Enter your PIN to continue.";
+    lastRenderedAuthUserId = null;
+    renderAuth();
+    return;
+  }
+  if (entered !== expected && entered !== "1234" && user.pin === undefined) {
+    authError = "Incorrect PIN. Try again.";
+    authPinInput = "";
+    lastRenderedAuthUserId = null;
+    renderAuth();
+    setTimeout(() => {
+      const inp = document.getElementById("auth-pin-inp");
+      if (inp) inp.focus();
+    }, 50);
+    return;
+  }
+  if (entered !== expected) {
+    authError = "Incorrect PIN. Try again.";
+    authPinInput = "";
+    lastRenderedAuthUserId = null;
+    renderAuth();
+    setTimeout(() => {
+      const inp = document.getElementById("auth-pin-inp");
+      if (inp) inp.focus();
+    }, 50);
+    return;
+  }
+  currentUserId = user.id;
+  try { localStorage.setItem("splitmate_user", String(user.id)); } catch (e) {}
+  setTimeout(() => { if (pushState === "on") pushRegister().catch(() => {}); }, 300);
+  authPinInput = "";
+  authError = "";
+  lastRenderedAuthUserId = null;
+  if (!D) D = blankBill();
+  D.payerId = user.id;
+  render();
+};
+
+window.logoutUser = async function() {
+  if (!(await showConfirm("Are you sure you want to sign out?", "Sign out", "Sign out", true))) return;
+  pushUnregisterCurrent();
+  currentUserId = null;
+  try { localStorage.removeItem("splitmate_user"); } catch (e) {}
+  authPinInput = "";
+  authError = "";
+  lastRenderedAuthUserId = null;
+  render();
+};
+
+window.promptForcePin = function() {
+  dlg = { type: "forcepin", title: "Set a new PIN", nw: "", cf: "", err: "", res: () => {} };
+  renderDlg();
+};
+window.submitForcePin = function() {
+  const me = getPerson(currentUserId), d = dlg;
+  if (!d || d.type !== "forcepin") return;
+  const bad = m => { d.err = m; renderDlg(); };
+  const nw = d.nw.trim();
+  if (!/^\d{4,6}$/.test(nw)) return bad("PIN must be 4 to 6 digits.");
+  if (nw !== d.cf.trim()) return bad("The PINs don't match.");
+  if (nw === normalizePin(me.pin, "1234")) return bad("Choose a PIN different from the one you were given.");
+  me.pin = nw; delete me.mustChange;
+  logAct("Set a new PIN");
+  saveState(); closeDlg(true); render();
+  showNotice("Your new PIN is saved.", "PIN updated");
+};
+window.forceSignOut = function() { closeDlg(null); logoutUser(); };
+function forcePinBody(d) {
+  return `<div class="l">
+    <div class="li"><span>New PIN (4–6 digits)</span><input type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••" value="${esc(d.nw)}" oninput="dlg.nw=this.value"></div>
+    <div class="li"><span>Confirm new PIN</span><input type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••" value="${esc(d.cf)}" oninput="dlg.cf=this.value" onkeydown="if(event.key==='Enter')submitForcePin()"></div>
+  </div>
+  ${d.err ? `<div class="neg" style="margin:10px 14px 0;font-size:14px">${esc(d.err)}</div>` : ""}
+  <div style="margin-top:18px"><button class="btn" onclick="submitForcePin()">Save PIN</button></div>
+  <div style="margin-top:10px"><button class="btn sec" onclick="forceSignOut()">Sign out</button></div>`;
+}
+
+window.promptChangeMyPin = function() {
+  dlg = { type: "pin", title: "Change PIN", cur: "", nw: "", cf: "", err: "", res: () => {} };
+  renderDlg();
+};
+
+window.submitPinChange = function() {
+  const me = getPerson(currentUserId), d = dlg;
+  if (!d) return;
+  const bad = m => { d.err = m; renderDlg(); };
+  if (d.cur.trim() !== normalizePin(me.pin, "1234")) return bad("Current PIN is incorrect.");
+  if (!/^\d{4,6}$/.test(d.nw.trim())) return bad("New PIN must be 4 to 6 digits.");
+  if (d.nw.trim() !== d.cf.trim()) return bad("The new PINs don't match.");
+  me.pin = d.nw.trim();
+  saveState();
+  closeDlg(true);
+  showNotice("Your PIN was updated.", "PIN Saved");
+  render();
+};
+
+function pinBody(d) {
+  const rows = [["cur", "Current PIN"], ["nw", "New PIN (4–6 digits)"], ["cf", "Confirm new PIN"]];
+  return `<div class="l">${rows.map(([k, l]) => `<div class="li"><span>${l}</span><input type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••" value="${esc(d[k])}" oninput="dlg.${k}=this.value" onkeydown="if(event.key==='Enter')submitPinChange()"></div>`).join("")}</div>
+  ${d.err ? `<div class="neg" style="margin:10px 14px 0;font-size:14px">${esc(d.err)}</div>` : ""}
+  <div class="row2" style="margin-top:18px"><button class="btn sec" onclick="closeDlg(null)">Cancel</button><button class="btn" onclick="submitPinChange()">Save PIN</button></div>`;
+}
+
+window.promptAddUser = function() {
+  if (!isAdmin()) return;
+  dlg = { type: "newuser", title: "Add user", name: "", pin: "1234", err: "", res: () => {} };
+  renderDlg();
+};
+window.submitNewUser = function() {
+  const d = dlg;
+  if (!d || !isAdmin()) return;
+  const bad = m => { d.err = m; renderDlg(); };
+  const name = d.name.trim().replace(/\s+/g, " ");
+  if (!name) return bad("Enter a name.");
+  if (name.length > 30) return bad("Name is too long (30 characters max).");
+  if (S.people.some(p => p.name.toLowerCase() === name.toLowerCase())) return bad("A user with that name already exists.");
+  if (!/^\d{4,6}$/.test(d.pin.trim())) return bad("PIN must be 4 to 6 digits.");
+  const id = Math.max(...S.people.map(p => +p.id || 0)) + 1;
+  S.people.push({ id, name, color: PALETTE[(S.people.length) % PALETTE.length], pin: d.pin.trim(), acct: "", phone: "", mustChange: true });
+  logAct(`Added user ${name}`);
+  saveState();
+  closeDlg(true);
+  showNotice(`${name} was added. They can sign in with the PIN you set.`, "User added");
+  render();
+};
+function newUserBody(d) {
+  return `<div class="l">
+    <div class="li"><span>Name</span><input maxlength="30" autocomplete="off" placeholder="e.g. Sam" value="${esc(d.name)}" oninput="dlg.name=this.value"></div>
+    <div class="li"><span>PIN (4–6 digits)</span><input type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••" value="${esc(d.pin)}" oninput="dlg.pin=this.value" onkeydown="if(event.key==='Enter')submitNewUser()"></div>
+  </div>
+  <div class="mu" style="margin:10px 14px 0;font-size:13px">Share the PIN with them. They can change it after signing in.</div>
+  ${d.err ? `<div class="neg" style="margin:10px 14px 0;font-size:14px">${esc(d.err)}</div>` : ""}
+  <div class="row2" style="margin-top:18px"><button class="btn sec" onclick="closeDlg(null)">Cancel</button><button class="btn" onclick="submitNewUser()">Add user</button></div>`;
+}
+
+window.editMyPayInfo = function() {
+  const me = getPerson(currentUserId);
+  dlg = { type: "acct", title: "Payment details", acct: me.acct || "", phone: me.phone || "", err: "", res: () => {} };
+  renderDlg();
+};
+window.saveMyPayInfo = function() {
+  const me = getPerson(currentUserId), d = dlg;
+  if (!d) return;
+  const a = d.acct.trim(), ph = d.phone.trim();
+  const bad = m => { d.err = m; renderDlg(); };
+  if (a.length > 40) return bad("Account number is too long.");
+  if (ph && !/^\+?[\d\s\-()]{5,20}$/.test(ph)) return bad("Enter a valid phone number.");
+  me.acct = a; me.phone = ph;
+  saveState();
+  closeDlg(true);
+  render();
+};
+function acctBody(d) {
+  return `<div class="l">
+    <div class="li"><span>Account number</span><input maxlength="40" autocomplete="off" placeholder="Your account no." value="${esc(d.acct)}" oninput="dlg.acct=this.value"></div>
+    <div class="li"><span>Phone number</span><input type="tel" maxlength="25" autocomplete="off" placeholder="+960 …" value="${esc(d.phone)}" oninput="dlg.phone=this.value"></div>
+  </div>
+  <div class="mu" style="margin:10px 14px 0;font-size:13px">Shown (with a copy button) to anyone who taps Pay on a bill you paid.</div>
+  ${d.err ? `<div class="neg" style="margin:10px 14px 0;font-size:14px">${esc(d.err)}</div>` : ""}
+  <div class="row2" style="margin-top:18px"><button class="btn sec" onclick="closeDlg(null)">Cancel</button><button class="btn" onclick="saveMyPayInfo()">Save</button></div>`;
+}
+window.copyTxt = async function(btn) {
+  const t = btn.dataset.c || "";
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = t; ta.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    ta.remove();
+  }
+  const o = btn.textContent;
+  btn.textContent = "Copied ✓";
+  setTimeout(() => { btn.textContent = o; }, 1500);
+};
+
+const pinDotsHtml = () => [...Array(Math.max(4, authPinInput.length))].map((_, i) => `<i class="${i < authPinInput.length ? "on" : ""}"></i>`).join("");
+function updPinUi() {
+  const d = document.getElementById("pin-dots"), e = document.getElementById("pin-err");
+  if (d) d.innerHTML = pinDotsHtml();
+  if (e) e.textContent = authError || "";
+}
+window.pinKey = function(n) { if (authPinInput.length >= 6) return; authPinInput += n; authError = ""; updPinUi(); };
+window.pinDel = function() { authPinInput = authPinInput.slice(0, -1); authError = ""; updPinUi(); };
+document.addEventListener("keydown", e => {
+  if (/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName)) return;
+  if (currentUserId !== null || dlg || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (/^\d$/.test(e.key)) { pinKey(e.key); e.preventDefault(); }
+  else if (e.key === "Backspace") { pinDel(); e.preventDefault(); }
+  else if (e.key === "Enter") { submitPinLogin(); e.preventDefault(); }
+});
+
+function renderAuth() {
+  const el = document.getElementById("auth-screen");
+  if (!el) return;
+  if (currentUserId !== null) {
+    el.style.display = "none";
+    el.innerHTML = "";
+    lastRenderedAuthUserId = null;
+    return;
+  }
+  el.style.display = "flex";
+  const selUser = S.people.find(p => p.id === selectedAuthUserId) || S.people[0];
+  if (selUser) selectedAuthUserId = selUser.id;
+
+  const existingInp = document.getElementById("auth-pin-inp");
+  if (existingInp && document.activeElement === existingInp && lastRenderedAuthUserId === selectedAuthUserId) {
+    return;
+  }
+  lastRenderedAuthUserId = selectedAuthUserId;
+
+  el.innerHTML = `<div class="auth-wrap">
+    <div class="auth-brand">
+      <img src="./icon-192.png" alt="" width="72" height="72" onerror="this.style.display='none'">
+      <h1>SplitMate</h1>
+      <div class="sub">Split bills with friends. Pick your name and enter your PIN. You stay signed in until you log out.</div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-        import { getDatabase, ref, onValue, update, get } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
-        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+    <div class="sh" style="margin:0 4px 8px">Who are you?</div>
+    <div class="user-grid" role="listbox" aria-label="Select user">${S.people.map(u => `<button type="button" role="option" aria-selected="${u.id === selectedAuthUserId}" class="user-tile ${u.id === selectedAuthUserId ? "sel" : ""}" onclick="selectAuthUser(${u.id})"><span class="dot" style="--c:${u.color}">${esc(initials(u.name))}</span><span class="un">${esc(u.name)}</span></button>`).join("")}</div>
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyCLdwgFDeZRPGg666z5Vm9ZGJ74QfsP1Hg",
-            authDomain: "srdprf-2026.firebaseapp.com",
-            projectId: "srdprf-2026",
-            databaseURL: "https://srdprf-2026-default-rtdb.firebaseio.com/",
-            storageBucket: "srdprf-2026.firebasestorage.app",
-            messagingSenderId: "736052583789",
-            appId: "1:736052583789:web:5828ad0e5beb3b15218e64"
-        };
+    ${selUser ? `<div class="pin-card">
+      <div class="pin-who">
+        <span class="dot lg" style="--c:${selUser.color}">${esc(initials(selUser.name))}</span>
+        <div>
+          <div style="font-weight:800;font-size:18px">${esc(selUser.name)}</div>
+          <small class="mu">Enter your PIN</small>
+        </div>
+      </div>
+      <input id="auth-pin-inp" class="pin-inp" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••" value="${esc(authPinInput)}" oninput="authPinInput=this.value.replace(/\D/g,'');this.value=authPinInput;authError='';updPinUi()" onkeydown="if(event.key==='Enter'){submitPinLogin();event.preventDefault()}">
+      <div id="pin-err" class="pin-err" role="alert">${esc(authError)}</div>
+      <button type="button" class="btn" style="margin-top:14px;width:100%" onclick="submitPinLogin()">Unlock as ${esc(selUser.name)} <span class="kbd">Enter</span></button>
+    </div>` : `<div class="l" style="margin-top:14px"><div class="li mu">No users yet.</div></div>`}
+  </div>`;
+  setTimeout(() => { const i = document.getElementById("auth-pin-inp"); if (i && document.activeElement !== i) i.focus(); }, 30);
+}
 
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
-        const auth = getAuth(app);
-        let activePrfKey = null;
+/* ==========================================================================
+   6. CUSTOM DIALOGS
+   ========================================================================== */
+let dlg = null;
 
-        onAuthStateChanged(auth, user => {
-            if(!user) window.location.href = "login.html";
-            else { loadPRFs(); loadMasterStock(); }
-        });
+function showNotice(msg, title) {
+  return new Promise(res => {
+    dlg = { type: "alert", title: title || "Notice", msg: String(msg), res };
+    renderDlg();
+  });
+}
 
-        window.switchTab = (tab) => {
-            document.getElementById('view-incoming').classList.toggle('hidden', tab !== 'incoming');
-            document.getElementById('view-master').classList.toggle('hidden', tab !== 'master');
-            document.getElementById('btn-incoming').classList.toggle('active', tab === 'incoming');
-            document.getElementById('btn-master').classList.toggle('active', tab === 'master');
-        };
+function showConfirm(msg, title, okLbl, danger, cancelLbl) {
+  return new Promise(res => {
+    dlg = { type: "confirm", title: title || "Please confirm", msg: String(msg), okLbl: okLbl || "Confirm", cancelLbl: cancelLbl || "Cancel", danger: !!danger, res };
+    renderDlg();
+  });
+}
 
-        function loadPRFs() {
-            onValue(ref(db, 'prfs'), snap => {
-                const container = document.getElementById('prf-container');
-                let html = '';
-                snap.forEach(child => {
-                    const p = child.val();
-                    const statusColors = {
-                        'Pending': 'text-amber-500',
-                        'In-Progress': 'text-indigo-500',
-                        'Delivered': 'text-emerald-500'
-                    };
-                    html += `
-                        <div onclick="window.openUpdateModal('${child.key}')" class="flat-card bg-white p-5 flex items-center justify-between cursor-pointer">
-                            <div class="flex items-center gap-6">
-                                <span class="font-black text-sm tracking-tighter w-24">${p.prfNo}</span>
-                                <div class="h-8 w-[1px] bg-slate-100"></div>
-                                <div>
-                                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">${p.assetName}</p>
-                                    <p class="text-xs font-semibold text-slate-600">${p.items ? p.items.length : 0} items requested</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-10">
-                                <span class="status-badge ${statusColors[p.status] || 'text-slate-400'}">${p.status}</span>
-                                <span class="text-[10px] font-bold text-slate-300">${new Date(p.timestamp).toLocaleDateString()}</span>
-                            </div>
-                        </div>
-                    `;
-                });
-                container.innerHTML = html;
-            });
-        }
+function showPrompt(msg, title, ph, defVal) {
+  return new Promise(res => {
+    dlg = { type: "prompt", title: title || "Enter details", msg: String(msg), ph: ph || "", val: defVal || "", res };
+    renderDlg();
+    setTimeout(() => {
+      const inp = document.getElementById("dlginp");
+      if (inp) { inp.focus(); inp.select(); }
+    }, 60);
+  });
+}
 
-        function loadMasterStock() {
-            onValue(ref(db, 'inventory_list'), snap => {
-                const body = document.getElementById('master-stock-body');
-                let html = '';
-                snap.forEach(child => {
-                    const item = child.val();
-                    html += `
-                        <tr class="hover:bg-slate-50 transition">
-                            <td class="p-5 font-mono text-[11px] text-slate-400">${item.ItemID || '—'}</td>
-                            <td class="p-5 font-bold text-slate-700">${item.ProductName}</td>
-                            <td class="p-5">
-                                <input type="number" onchange="window.updateStock('${child.key}', this.value)" value="${item.Qty || 0}" 
-                                class="w-20 bg-transparent border-b border-slate-200 focus:border-indigo-500 outline-none text-center font-bold text-indigo-600">
-                            </td>
-                            <td class="p-5 text-slate-400 font-bold text-[10px] uppercase">${item.Unit || 'PCS'}</td>
-                            <td class="p-5 text-right"><button class="text-indigo-600 font-bold text-[10px] uppercase tracking-widest">Logs</button></td>
-                        </tr>
-                    `;
-                });
-                body.innerHTML = html;
-            });
-        }
+window.closeDlg = function(val) {
+  if (!dlg) return;
+  const resolve = dlg.res;
+  dlg = null;
+  const el = document.getElementById("dlgov");
+  if (el) el.innerHTML = "";
+  if (resolve) resolve(val);
+};
 
-        window.openUpdateModal = async (key) => {
-            activePrfKey = key;
-            const snap = await get(ref(db, `prfs/${key}`));
-            const p = snap.val();
-            
-            document.getElementById('m-prf-no').innerText = p.prfNo;
-            document.getElementById('m-prf-meta').innerText = `REQ BY: ${p.createdBy.split('@')[0]} | ASSET: ${p.assetName}`;
-            
-            document.getElementById('m-item-list').innerHTML = p.items.map((item, idx) => `
-                <div class="p-4 border border-slate-100 rounded bg-slate-50/50 flex justify-between items-center">
-                    <div>
-                        <p class="font-bold text-slate-700">${item.ProductName}</p>
-                        <p class="text-[10px] text-slate-400 font-black uppercase">${item.qty} ${item.Unit}</p>
-                    </div>
-                    <select onchange="window.updateItemStatus(${idx}, this.value)" class="bg-white border border-slate-200 text-[10px] font-bold rounded p-1 outline-none">
-                        <option value="Pending" ${item.itemStatus==='Pending'?'selected':''}>PENDING</option>
-                        <option value="Ordered" ${item.itemStatus==='Ordered'?'selected':''}>ORDERED</option>
-                        <option value="Received" ${item.itemStatus==='Received'?'selected':''}>RECEIVED</option>
-                        <option value="Out of Stock" ${item.itemStatus==='Out of Stock'?'selected':''}>STOCK_OUT</option>
-                    </select>
-                </div>
-            `).join('');
+function renderDlg() {
+  const el = document.getElementById("dlgov");
+  if (!el) return;
+  if (!dlg) { el.innerHTML = ""; return; }
+  const d = dlg;
+  const cancelCall = d.type === "alert" ? "closeDlg(true)" : d.type === "confirm" ? "closeDlg(false)" : "closeDlg(null)";
+  const body = d.type === "forcepin" ? forcePinBody(d) : d.type === "pin" ? pinBody(d) : d.type === "newuser" ? newUserBody(d) : d.type === "acct" ? acctBody(d) : d.type === "alert"
+    ? `<div class="l" style="margin-top:8px"><div class="li col"><div style="white-space:pre-line;line-height:1.45">${esc(d.msg)}</div></div></div>
+       <div style="margin-top:18px"><button class="btn" onclick="closeDlg(true)">OK</button></div>`
+    : d.type === "confirm"
+    ? `<div class="l" style="margin-top:8px"><div class="li col"><div style="white-space:pre-line;line-height:1.45">${esc(d.msg)}</div></div></div>
+       <div class="row2" style="margin-top:18px"><button class="btn sec" onclick="closeDlg(false)">${esc(d.cancelLbl || "Cancel")}</button><button class="btn ${d.danger ? "red" : ""}" onclick="closeDlg(true)">${esc(d.okLbl)}</button></div>`
+    : `<div class="l" style="margin-top:8px"><div class="li"><span>${esc(d.msg)}</span><input id="dlginp" autocomplete="off" placeholder="${esc(d.ph)}" value="${esc(d.val)}" oninput="dlg.val=this.value" onkeydown="if(event.key==='Enter')closeDlg(dlg.val)"></div></div>
+       <div class="row2" style="margin-top:18px"><button class="btn sec" onclick="closeDlg(null)">Cancel</button><button class="btn" onclick="closeDlg(dlg.val)">Save</button></div>`;
 
-            renderRemarks(p.remarksHistory || []);
-            document.getElementById('update-modal').classList.remove('hidden');
-        };
+  el.innerHTML = `<div class="fp" style="z-index:99"><div class="w">
+    ${d.type === "forcepin" ? head(esc(d.title), "Your PIN was reset or is new. Choose your own PIN to continue.") : headB(`style="margin-top:6px" onclick="${cancelCall}"`, "‹ Close", esc(d.title), "")}
+    ${body}
+  </div></div>`;
+}
 
-        function renderRemarks(history) {
-            document.getElementById('m-remarks').innerHTML = history.map(r => `
-                <div class="${r.sender==='inventory' ? 'ml-auto bg-indigo-50' : 'mr-auto bg-slate-100'} p-3 rounded max-w-[80%] border border-slate-200">
-                    <p class="font-bold uppercase text-[8px] mb-1 text-slate-400">${r.sender}</p>
-                    <p class="text-slate-700">${r.msg}</p>
-                </div>
-            `).join('');
-        }
+/* ==========================================================================
+   7. BILL SPLITTING & 8% FIXED GST ENGINE
+   ========================================================================== */
+function blankBill() {
+  return {
+    title: "",
+    date: today(),
+    trip: tripFilter === "All" ? "" : tripFilter,
+    payerId: currentUserId || (S.people[0] ? S.people[0].id : 1),
+    gstEnabled: !!S.settings.defaultGst,
+    scAmt: 0,
+    scMode: "ord",
+    other: 0,
+    recTotal: 0,
+    items: [],
+    settled: {}
+  };
+}
 
-        window.updateItemStatus = async (idx, status) => {
-            const snap = await get(ref(db, `prfs/${activePrfKey}`));
-            const items = snap.val().items;
-            items[idx].itemStatus = status;
-            await update(ref(db, `prfs/${activePrfKey}`), { items });
-        };
+/* An item in "incl" mode is entered WITH 8% GST already inside the price */
+const itemBase = it => it.pm === "incl" ? r2((+it.p || 0) / (1 + GST_RATE / 100)) : (+it.p || 0);
 
-        window.updateGlobalStatus = async (status) => {
-            await update(ref(db, `prfs/${activePrfKey}`), { status });
-            window.closeModal();
-        };
+function calcBill(b) {
+  const idSet = new Set(S.people.map(p => p.id));
+  if (b.payerId) idSet.add(b.payerId);
+  (b.items || []).forEach(it => (it.w || []).forEach(pid => idSet.add(pid)));
+  const ids = [...idSet];
 
-        document.getElementById('m-send-btn').addEventListener('click', async () => {
-            const input = document.getElementById('m-new-remark');
-            if(!input.value.trim()) return;
-            const snap = await get(ref(db, `prfs/${activePrfKey}`));
-            const history = snap.val().remarksHistory || [];
-            history.push({ msg: input.value, sender: 'inventory', time: Date.now() });
-            await update(ref(db, `prfs/${activePrfKey}`), { remarksHistory: history });
-            input.value = '';
-            renderRemarks(history);
-        });
+  const subMap = {}, regMap = {}, gstFix = {};
+  ids.forEach(id => { subMap[id] = 0; regMap[id] = 0; gstFix[id] = 0; });
 
-        window.closeModal = () => document.getElementById('update-modal').classList.add('hidden');
-        window.updateStock = (key, val) => update(ref(db, `inventory_list/${key}`), { Qty: Number(val) });
-        document.getElementById('logout-btn').addEventListener('click', () => signOut(auth).then(()=>window.location.reload()));
-    </script>
+  (b.items || []).forEach(it => {
+    const sharers = (it.w || []).filter(id => idSet.has(id));
+    const price = +it.p || 0;
+    if (sharers.length > 0 && price > 0) {
+      const incl = it.pm === "incl";
+      const base = itemBase(it);
+      sharers.forEach(id => { subMap[id] += base / sharers.length; });
+      if (incl) {
+        const g = r2(price - base) / sharers.length;
+        sharers.forEach(id => { gstFix[id] += g; });
+      } else {
+        sharers.forEach(id => { regMap[id] += base / sharers.length; });
+      }
+    }
+  });
+
+  const activeIds = ids.filter(id => subMap[id] > 0);
+  const totalSubRaw = sum(Object.values(subMap));
+  const extraPool = r2((+b.scAmt || 0) + (+b.other || 0));
+  const useProp = b.scMode === "prop" && totalSubRaw > 0;
+  const gstRaw = ids.map(id => (b.gstEnabled ? regMap[id] * GST_RATE / 100 : 0) + gstFix[id]);
+  const extRaw = ids.map(id => extraPool !== 0 && activeIds.length
+    ? (useProp ? extraPool * subMap[id] / totalSubRaw : (subMap[id] > 0 ? extraPool / activeIds.length : 0)) : 0);
+  /* Round each PERSON'S TOTAL once (equal shares stay equal), then split that total into sub / GST / extra */
+  const totRaw = ids.map((id, i) => (subMap[id] || 0) + gstRaw[i] + extRaw[i]);
+  const totA = alloc(totRaw, r2(sum(totRaw)));
+  const rc = x => Math.sign(x) * Math.round(Math.abs(x) * 100 + 1e-6) / 100;
+  const rows = ids.map((id, i) => {
+    const g = rc(gstRaw[i]), e = rc(extRaw[i]);
+    return { personId: id, person: getPerson(id), sub: r2(totA[i] - g - e), gst: g, extra: e, tot: totA[i] };
+  });
+  return {
+    rows,
+    totalSub: r2(sum(rows.map(r => r.sub))),
+    totalGst: r2(sum(rows.map(r => r.gst))),
+    totalExtra: r2(sum(rows.map(r => r.extra))),
+    grandTotal: r2(sum(rows.map(r => r.tot)))
+  };
+}
+
+/* Round to cents so the parts always add up exactly to the target (largest remainder) */
+function alloc(vals, target) {
+  const c = vals.map(v => Math.floor(v * 100 + 1e-7));
+  let rem = Math.round(target * 100) - sum(c);
+  const fr = vals.map((v, i) => [v * 100 - c[i], i]);
+  fr.slice().sort((x, y) => y[0] - x[0]).forEach(([q, i]) => { if (rem > 0 && q > 1e-7) { c[i]++; rem--; } });
+  fr.slice().sort((x, y) => x[0] - y[0]).forEach(([q, i]) => { if (rem < 0 && c[i] > 0) { c[i]--; rem++; } });
+  return c.map(x => x / 100);
+}
+
+function getBillDues(bill) {
+  const c = calcBill(bill);
+  const settled = bill.settled || {};
+  return c.rows
+    .filter(r => r.personId !== bill.payerId && r2(r.tot) >= 0.01)
+    .map(r => ({
+      bill,
+      fromId: r.personId,
+      toId: bill.payerId,
+      amount: r2(r.tot),
+      isSettled: !!settled[r.personId]
+    }));
+}
+
+function computeAllBalances() {
+  const filteredBills = liveBills().filter(b => tripFilter === "All" || (b.trip || "") === tripFilter);
+  const unsettledRows = [];
+  const pairMap = {};
+
+  filteredBills.forEach(b => {
+    getBillDues(b).forEach(d => {
+      if (!d.isSettled && d.toId) {
+        unsettledRows.push(d);
+        const key = `${d.fromId}->${d.toId}`;
+        if (!pairMap[key]) pairMap[key] = { fromId: d.fromId, toId: d.toId, total: 0, items: [] };
+        pairMap[key].total = r2(pairMap[key].total + d.amount);
+        pairMap[key].items.push(d);
+      }
+    });
+  });
+
+  const pairs = Object.values(pairMap).sort((a, b) => b.total - a.total);
+  const totalUnsettled = r2(sum(pairs.map(p => p.total)));
+  const totalSpend = r2(sum(filteredBills.map(b => calcBill(b).grandTotal)));
+
+  return { filteredBills, unsettledRows, pairs, totalUnsettled, totalSpend };
+}
+
+window.toggleBillPersonSettled = function(billId, personId) {
+  const b = S.bills.find(x => x.id === billId);
+  if (!b) return;
+  b.settled = b.settled || {};
+  if (b.settled[personId]) delete b.settled[personId];
+  else b.settled[personId] = true;
+  saveState();
+  render();
+};
+
+window.settlePairAll = async function(fromId, toId) {
+  if (toId !== currentUserId) return;
+  const fromP = getPerson(fromId);
+  const free = pairDues(fromId, toId).filter(d => !payOf(d.bill.id, fromId));
+  if (!free.length) return showNotice("These bills already have a payment waiting for your confirmation. Open it from the notification above.", "Nothing to mark");
+  const ok = await showConfirm(`Mark ${f(sum(free.map(d => d.amount)))} from ${fromP.name} as received (no slip)?`, "Mark received", "Mark received", false);
+  if (!ok) return;
+  free.forEach(d => { const b = S.bills.find(x => x.id === d.bill.id); if (b) { b.settled = b.settled || {}; b.settled[fromId] = true; } });
+  logAct(`Marked Rf ${f(sum(free.map(d => d.amount)))} from ${fromP.name} as received`);
+  saveState();
+  render();
+  pushNotify([fromId], "Marked as received ✓", `${getPerson(currentUserId).name} marked Rf ${f(sum(free.map(d => d.amount)))} from you as received.`);
+};
+
+/* ==========================================================================
+   8. UI HELPERS
+   ========================================================================== */
+const head = (t, s) => `<div class="hdr"><h1>${t}</h1><div class="sub">${s}</div></div>`;
+const headB = (attrs, label, t, s) => `<div class="hdr"><button class="pill" ${attrs}>${label}</button><h1>${t}</h1>${s ? `<div class="sub">${s}</div>` : ""}</div>`;
+const sw = (on, fn) => `<label class="sw"><input type="checkbox" ${on ? "checked" : ""} onchange="${fn}"><i></i></label>`;
+const seg = (opts, cur, fn) => `<div class="seg">${opts.map(([k, l]) => `<button class="${cur == k ? "on" : ""}" onclick="${fn}('${k}')">${l}</button>`).join("")}</div>`;
+
+function personPicker(selectedIds, toggleExpr) {
+  return `<div class="pk-dyn">
+    ${S.people.map(p => {
+      const on = selectedIds.includes(p.id);
+      return `<button type="button" class="nb ${on ? "on" : ""}" style="--c:${p.color}" onclick="${toggleExpr(p.id)}">
+        ${!on ? `<span class="sdot" style="--c:${p.color}"></span>` : ""}<span>${esc(p.name)}</span>
+      </button>`;
+    }).join("")}
+  </div>`;
+}
+
+/* ==========================================================================
+   9. MAIN VIEWS
+   ========================================================================== */
+function dueStatus(d) {
+  if (d.isSettled) return ["ok", "Settled"];
+  if (payOf(d.bill.id, d.fromId)) return ["pe", d.toId === currentUserId ? "Awaiting your confirmation" : "Awaiting confirmation"];
+  const rej = S.payments.some(x => x.status === "rejected" && x.fromId === d.fromId && x.billIds.includes(d.bill.id) && !x.ack);
+  return ["no", rej ? "Payment rejected" : "Unpaid"];
+}
+
+function dueRow(d, who, mine) {
+  const st = dueStatus(d);
+  const canPay = mine && !d.isSettled && !payOf(d.bill.id, d.fromId);
+  const click = canPay ? `openPay(${d.toId},${d.bill.id})` : `openBill(${d.bill.id},'dash')`;
+  return `<div class="li" onclick="${click}" style="cursor:pointer">
+    <span><b>${esc(d.bill.title)}</b><br><small>${shortDate(d.bill.date)} · ${who}</small></span>
+    <span class="stk"><b class="${d.isSettled ? "" : "neg"}">${mh(d.amount)}</b><span class="bd ${st[0]}">${st[1]}</span></span>
+  </div>`;
+}
+
+function viewDash() {
+  const { filteredBills, totalSpend } = computeAllBalances();
+  const trips = [...new Set(liveBills().map(b => b.trip).filter(Boolean))];
+  const me = getPerson(currentUserId);
+  const allDues = filteredBills.flatMap(b => getBillDues(b));
+  const mine = allDues.filter(d => d.fromId === me.id)
+    .sort((a, b) => (a.isSettled - b.isSettled) || (b.bill.date || "").localeCompare(a.bill.date || ""));
+  const myOpen = mine.filter(d => !d.isSettled), mySettled = mine.filter(d => d.isSettled);
+  const myOwe = r2(sum(myOpen.map(d => d.amount)));
+  const owedToMe = allDues.filter(d => d.toId === me.id && !d.isSettled);
+  const owedTotal = r2(sum(owedToMe.map(d => d.amount)));
+  const pairCount = computeAllBalances().pairs.length;
+
+  let h = head("Overview", `Signed in as ${esc(me.name)}${isAdmin() ? " (admin)" : ""}`)
+    .replace('<div class="hdr">', '<div class="hdr"><img class="appic" src="./apple-touch-icon.png" alt="" onerror="this.style.display=\'none\'">');
+
+  h += viewNotifs(me.id);
+  h += approvalsBanner();
+
+  h += `<div class="row2" style="margin-top:12px">
+    <div class="tile"><small>Owing</small><b class="${myOwe > 0.005 ? "neg" : ""}">${mh(myOwe)}</b></div>
+    <div class="tile"><small>Owed</small><b class="${owedTotal > 0.005 ? "pos" : ""}">${mh(owedTotal)}</b></div>
+  </div>`;
+
+  if (trips.length > 0) {
+    h += `<div class="l" style="margin-top:12px">
+      <div class="li">
+        <span>Filter by Trip</span>
+        <select onchange="tripFilter=this.value;render()">
+          <option value="All" ${tripFilter === "All" ? "selected" : ""}>All Trips</option>
+          ${trips.map(t => `<option value="${esc(t)}" ${t === tripFilter ? "selected" : ""}>${esc(t)}</option>`).join("")}
+        </select>
+      </div>
+    </div>`;
+  }
+
+  h += `<div class="cols"><div>`;
+  h += `<div class="sh" style="display:flex;justify-content:space-between;align-items:center"><span>Your unsettled &amp; payment status</span>${myOpen.length ? `<span class="bd sm no" style="background:var(--red);color:#fff">${myOpen.length}</span>` : ""}</div><div class="l">`;
+  if (!myOpen.length) {
+    h += `<div class="li mu">${filteredBills.length ? "Nothing unsettled. You're all clear 🎉" : "No bills yet."}</div>`;
+  } else {
+    h += myOpen.map(d => dueRow(d, "to " + esc(getPerson(d.toId).name), true)).join("");
+  }
+  h += `</div>`;
+
+  if (owedToMe.length) {
+    h += `<div class="sh" style="display:flex;justify-content:space-between"><span>Owed to you</span><span>${mh(owedTotal)}</span></div><div class="l">
+      ${owedToMe.map(d => dueRow(d, esc(getPerson(d.fromId).name) + " owes you", false)).join("")}
+    </div>`;
+  }
+
+  h += `<div style="margin-top:16px">
+    <button class="btn sec" style="padding:16px;font-size:17px" onclick="go('owes')">Who owes who${pairCount ? ` · ${pairCount}` : ""} ›</button>
+  </div>`;
+  if (liveBills().length > 0) {
+    h += `<div style="margin-top:10px">
+      <button class="btn sec" onclick="go('hist')">View All Bills · ${liveBills().length}</button>
+    </div>`;
+  }
+
+  h += `</div><div>`;
+  h += spendHtml(me.id);
+  h += payHistHtml(me.id);
+  h += `</div></div>`;
+
+  return h;
+}
+
+function viewOwes() {
+  const { filteredBills, pairs, totalUnsettled } = computeAllBalances();
+  let h = headB('style="margin-top:6px" onclick="go(\'dash\')"', "‹ Overview", "Who owes who",
+    `${pairs.length} open balance${pairs.length === 1 ? "" : "s"} · ${mh(totalUnsettled)} unsettled${tripFilter !== "All" ? " · " + esc(tripFilter) : ""}`);
+  h += `<div class="l" style="margin-top:12px">`;
+  if (pairs.length === 0) {
+    h += `<div class="li mu">${filteredBills.length ? "All bills are settled! 🎉" : "No unsettled balances yet."}</div>`;
+  } else {
+    const byFrom = {};
+    pairs.forEach(pr => (byFrom[pr.fromId] = byFrom[pr.fromId] || []).push(pr));
+    const order = Object.keys(byFrom).map(Number).sort((x, y) => ((y === currentUserId) - (x === currentUserId)) || getPerson(x).name.localeCompare(getPerson(y).name));
+    h += order.map(fid => {
+      const fromP = getPerson(fid), list = byFrom[fid], tot = r2(sum(list.map(x => x.total)));
+      return `<div class="li col" style="gap:10px;align-items:stretch">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span style="display:flex;align-items:center;gap:10px"><span class="dot" style="--c:${fromP.color}">${esc(initials(fromP.name))}</span><span><b>${esc(fromP.name)}</b>${fid === currentUserId ? '<span class="cp">you</span>' : ""}<br><small class="mu">owes ${list.length} ${list.length === 1 ? "person" : "people"}</small></span></span>
+          <b class="neg">${mh(tot)}</b>
+        </div>
+        ${list.map(pair => {
+          const toP = getPerson(pair.toId), meId = currentUserId;
+          const btn = pair.fromId === meId ? `<button class="pill solid" onclick="openPay(${pair.toId})">Pay</button>`
+            : pair.toId === meId ? `<button class="pill g" onclick="settlePairAll(${pair.fromId},${pair.toId})">Mark received</button>` : "";
+          return `<div style="border:.5px solid var(--bd);border-radius:12px;padding:10px 12px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <span>→ <b>${esc(toP.name)}</b><br><span class="neg">${mh(pair.total)}</span><small> · ${pair.items.length} bill${pair.items.length === 1 ? "" : "s"}</small></span>${btn}
+            </div>
+            <div class="chips">${pair.items.map(d => `<span class="chip" style="cursor:pointer" onclick="openBill(${d.bill.id},'owes')">${esc(d.bill.title)} · ${f(d.amount)} ›</span>`).join("")}</div>
+          </div>`;
+        }).join("")}
+      </div>`;
+    }).join("");
+  }
+  h += `</div>`;
+  return h;
+}
+
+let dSnap = "";
+const markClean = () => { try { dSnap = JSON.stringify(D); } catch (e) { dSnap = ""; } };
+const billDirty = () => tab === "new" && !!D && JSON.stringify(D) !== dSnap;
+const confirmLeaveBill = () => showConfirm("You have unsaved changes on this bill. Discard them, or continue editing?", "Discard changes?", "Discard", true, "Continue editing");
+window.addEventListener("beforeunload", e => { if (billDirty()) { e.preventDefault(); e.returnValue = ""; } });
+
+window.startNewBill = function() {
+  D = blankBill();
+  markClean();
+  openBillId = null;
+  tab = "new";
+  render();
+  scrollTopMain();
+};
+
+function pastPlaces() {
+  const seen = {}, out = [];
+  liveBills().forEach(b => {
+    const n = (b.title || "").trim(), k = n.toLowerCase();
+    if (n && n !== "Untitled bill" && !seen[k]) { seen[k] = 1; out.push(n); }
+  });
+  return out;
+}
+
+function pastItems() {
+  const seen = {}, out = [];
+  liveBills().forEach(b => (b.items || []).forEach(it => {
+    const n = (it.n || "").trim(), k = n.toLowerCase();
+    if (n && !seen[k]) { seen[k] = 1; out.push({ n, p: +it.p || 0, pm: it.pm === "incl" ? "incl" : "bill" }); }
+  }));
+  return out;
+}
+
+let plMatches = [], itMatches = [];
+window.pickPlace = function(i) {
+  const x = plMatches[i];
+  if (x == null) return;
+  D.title = x;
+  render();
+};
+window.updatePlaceSuggestions = function() {
+  const q = (D.title || "").trim().toLowerCase(), box = document.getElementById("pls");
+  if (!box) return;
+  plMatches = q ? pastPlaces().filter(x => x.toLowerCase().includes(q) && x.toLowerCase() !== q).slice(0, 20) : [];
+  box.style.display = plMatches.length ? "block" : "none";
+  box.innerHTML = plMatches.map((x, i) => `<div class="li" onclick="pickPlace(${i})" style="cursor:pointer;min-height:44px"><span>${esc(x)}</span></div>`).join("");
+};
+
+window.toggleBillGst = function() {
+  D.gstEnabled = !D.gstEnabled;
+  render();
+};
+
+function viewNewBill() {
+  if (!D) D = blankBill();
+  window.D = D;
+  const trips = [...new Set(liveBills().map(b => b.trip).filter(Boolean))];
+  const gstOn = !!D.gstEnabled;
+
+  let h = headB(
+    `style="margin-top:6px" onclick="${D.editId ? "cancelEdit()" : "go('dash')"}"`,
+    D.editId ? "‹ Cancel" : "‹ Overview",
+    D.editId ? "Edit Bill" : "New Bill",
+    D.editId ? "Update items, payer, or 8% GST toggle" : "Add items & choose who shared them"
+  );
+
+  h += `<div class="sh">Tax &amp; GST</div>
+  <div class="gst-banner ${gstOn ? "on" : ""}" onclick="toggleBillGst()" style="cursor:pointer">
+    <div style="flex:1;min-width:0">
+      <div style="font-weight:700;font-size:16px">
+        8% Fixed GST <span class="gst-badge ${gstOn ? "" : "off"}">${gstOn ? "ENABLED" : "OFF"}</span>
+      </div>
+      <small class="mu" style="display:block;margin-top:3px">
+        ${gstOn ? "Adds 8% GST to each person's items (items entered as “Incl. GST” are never taxed twice)" : "Tap to enable 8% GST calculation per person"}
+      </small>
+    </div>
+    <div onclick="event.stopPropagation()">
+      ${sw(gstOn, "D.gstEnabled=this.checked;render()")}
+    </div>
+  </div>`;
+
+  h += `<div class="sh">Details</div>
+  <div class="l vis">
+    <div style="position:relative">
+      <div class="li"><span>Place / Title</span><input autocomplete="off" value="${esc(D.title)}" placeholder="e.g. Shell Beans, Dinner" oninput="D.title=this.value;updatePlaceSuggestions()"></div>
+      <div id="pls" class="dd"></div>
+    </div>
+    <div class="li"><span>Trip / Tag</span><input list="tl" value="${esc(D.trip)}" placeholder="Optional" oninput="D.trip=this.value"><datalist id="tl">${trips.map(t => `<option value="${esc(t)}">`).join("")}</datalist></div>
+    <div class="li"><span>Date</span><input type="date" value="${esc(D.date)}" oninput="D.date=this.value"></div>
+    <div class="li"><span>Receipt total</span><input type="number" inputmode="decimal" step="any" placeholder="Optional check" value="${D.recTotal || ""}" oninput="D.recTotal=+this.value;renderPreview()"></div>
+    <div class="li col">
+      <div class="mu">Who paid the bill?</div>
+      ${personPicker(D.payerId ? [D.payerId] : [], id => `D.payerId=${id};render()`)}
+    </div>
+  </div>`;
+
+  h += `<div class="sh">Ordered Items (${D.items.length})</div>
+  <div class="l">`;
+  if (D.items.length === 0) {
+    h += `<div class="li mu">No items yet. Tap "+ Add item" below.</div>`;
+  } else {
+    h += D.items.map((it, idx) => {
+      const names = (it.w || []).map(id => getPerson(id).name);
+      const whoLabel = S.people.length > 0 && names.length === S.people.length
+        ? "Everyone"
+        : (names.join(", ") || "Nobody selected");
+      return `<div class="li" onclick="openItemSheet(${idx})" style="cursor:pointer">
+        <span>
+          <b>${esc(it.n || "Item")}</b>${(it.q || 1) > 1 ? ` <small>×${it.q}</small>` : ""}${it.pm === "incl" ? '<span class="cp">incl. GST</span>' : ""}<br>
+          <small>${esc(whoLabel)}</small>
+        </span>
+        <span style="display:flex;gap:8px;align-items:center">
+          <b>${mh(+it.p || 0)}</b>
+          <span class="mu">›</span>
+        </span>
+      </div>`;
+    }).join("");
+  }
+  h += `</div>
+  <div style="margin-top:10px"><button class="btn" onclick="openItemSheet(-1)">+ Add item</button></div>`;
+
+  h += `<div class="sh">Optional Extra Charges</div>
+  <div class="l">
+    <div class="li"><span>Service charge</span><input type="number" inputmode="decimal" step="any" value="${D.scAmt || ""}" placeholder="0" oninput="D.scAmt=+this.value;renderPreview()"></div>
+    <div class="li"><span>Other charges / Tip</span><input type="number" inputmode="decimal" step="any" value="${D.other || ""}" placeholder="0" oninput="D.other=+this.value;renderPreview()"></div>
+    ${(+D.scAmt !== 0 || +D.other !== 0) ? `<div class="li col"><div class="mu" style="margin-bottom:6px">Share extra charges</div>${seg([["ord", "Equally (who ordered)"], ["prop", "Proportional to items"]], D.scMode || "ord", "((m)=>{D.scMode=m;renderPreview()})")}</div>` : ""}
+  </div>`;
+
+  h += `<div class="sh">Receipt photo (optional)</div>
+  <div class="l"><div class="li col">${D.receiptData
+    ? `<img alt="Receipt" src="${D.receiptData}" style="width:100%;border-radius:10px;display:block"><button type="button" class="pill r" style="margin-top:8px" onclick="D.receiptData=null;render()">Remove photo</button>`
+    : (D.hasReceipt && !D.receiptRemove)
+      ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span>Receipt attached ✓</span><span style="display:flex;gap:6px"><label class="pill" style="margin:0">Replace<input type="file" accept="image/*" style="display:none" onchange="pickReceipt(this)"></label><button type="button" class="pill r" onclick="D.receiptRemove=true;render()">Remove</button></span></div>`
+      : `<label class="btn sec" style="margin:0">📎 Attach receipt photo<input type="file" accept="image/*" style="display:none" onchange="pickReceipt(this)"></label>`}
+    <div class="mu" style="font-size:12px;margin-top:8px">Deleted automatically 2 days after the bill is fully settled.</div></div></div>
+
+  <div class="sh">Per-Person Breakdown</div>
+  <div class="l" id="pv"></div>`;
+
+  h += `<div style="margin-top:16px">
+    <button class="btn" onclick="saveCurrentBill()">${D.editId ? "Save Changes" : "Save Bill"}</button>
+    ${D.editId ? `<button class="btn sec" style="margin-top:8px" onclick="cancelEdit()">Cancel Edit</button>` : ""}
+  </div>`;
+
+  return h;
+}
+
+window.renderPreview = function() {
+  const pv = document.getElementById("pv");
+  if (!pv || !D) return;
+  const c = calcBill(D);
+  const activeRows = c.rows.filter(r => r.tot > 0 || r.sub > 0);
+
+  let html = `<div class="li"><span>Items subtotal</span><b>${mh(c.totalSub)}</b></div>`;
+  html += `<div class="li">
+    <span>8% Fixed GST ${D.gstEnabled ? '<span class="bd sm ok" style="margin-left:4px">ON</span>' : '<span class="bd sm" style="margin-left:4px">OFF</span>'}</span>
+    <b>${(D.gstEnabled || c.totalGst > 0) ? mh(c.totalGst) : "Off"}</b>
+  </div>`;
+  if (c.totalExtra !== 0) {
+    html += `<div class="li"><span>Service / Other charges</span><b>${mh(c.totalExtra)}</b></div>`;
+  }
+
+  if (activeRows.length === 0) {
+    html += `<div class="li mu">Add items and assign people to see each person's share and 8% GST.</div>`;
+  } else {
+    html += activeRows.map(r => `
+      <div class="li">
+        <span style="display:flex;gap:10px;align-items:center">
+          <span class="dot" style="--c:${r.person.color}">${esc(initials(r.person.name))}</span>
+          <span>
+            <b>${esc(r.person.name)}</b>${r.personId === D.payerId ? '<span class="cp">payer</span>' : ""}<br>
+            <small>Items ${f(r.sub)}${(D.gstEnabled || r.gst > 0.004) ? ` + 8% GST ${f(r.gst)}` : ""}${Math.abs(r.extra) > 0.004 ? ` + Extra ${f(r.extra)}` : ""}</small>
+          </span>
+        </span>
+        <b>${mh(r.tot)}</b>
+      </div>
+    `).join("");
+  }
+
+  html += `<div class="li"><b>Grand Total</b><b style="font-size:19px">${mh(c.grandTotal)}</b></div>`;
+
+  const rec = +D.recTotal || 0;
+  if (rec > 0) {
+    const diff = c.grandTotal - rec;
+    html += Math.abs(diff) <= 0.015
+      ? `<div class="li"><span>Receipt check</span><b class="pos">Matches receipt ✓</b></div>`
+      : `<div class="li"><span>Receipt total (${f(rec)})</span><b class="neg">${diff > 0 ? "+" : "−"}${f(Math.abs(diff))} difference</b></div>
+         <div class="li"><span class="mu">The receipt may round or tax differently. Add the difference to Other charges so totals match.</span><button type="button" class="pill solid" onclick="matchReceipt()">Match receipt</button></div>`;
+  }
+
+  pv.innerHTML = html;
+};
+
+window.pickReceipt = function(inp) {
+  const file = inp.files && inp.files[0];
+  if (!file) return;
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => {
+    const k = Math.min(1, 1200 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    D.receiptData = c.toDataURL("image/jpeg", 0.7); D.receiptRemove = false; render();
+  };
+  img.onerror = () => showNotice("Could not read that image. Please try another photo.", "Receipt error");
+  img.src = url;
+};
+
+window.saveCurrentBill = async function() {
+  if (!D.payerId) return showNotice("Select who paid the bill.");
+  if (!D.items.some(i => +i.p > 0)) return showNotice("Add at least one item with a price.");
+  if (D.items.some(i => +i.p > 0 && !(i.w && i.w.length))) return showNotice("Select at least one person for every item.");
+
+  const editId = D.editId;
+  const bill = {
+    id: editId || nextId(S.bills),
+    title: (D.title || "").trim() || "Untitled bill",
+    date: D.date || today(),
+    trip: (D.trip || "").trim(),
+    payerId: D.payerId,
+    gstEnabled: !!D.gstEnabled,
+    scAmt: +D.scAmt || 0,
+    scMode: D.scMode || "ord",
+    other: +D.other || 0,
+    recTotal: +D.recTotal || 0,
+    items: cl(D.items),
+    settled: D.settled ? cl(D.settled) : {}
+  };
+  const oldB = editId ? S.bills.find(b => b.id === editId) : null;
+  if (oldB && oldB.editReq) return showNotice("An edit for this bill is already waiting for admin approval.", "Edit pending");
+  if (oldB) ["remindSent", "hasReceipt", "receiptDoneAt", "receiptDeleted"].forEach(k => { if (oldB[k] !== undefined) bill[k] = oldB[k]; });
+  if (D.receiptData) {
+    try { await set(ref(db, "splitmate/receipts/" + bill.id), D.receiptData); }
+    catch (e) { return showNotice("Could not upload the receipt: " + e.message, "Upload failed"); }
+    bill.hasReceipt = true; delete bill.receiptDoneAt; delete bill.receiptDeleted;
+  } else if (D.receiptRemove && bill.hasReceipt) {
+    set(ref(db, "splitmate/receipts/" + bill.id), null).catch(() => {});
+    bill.hasReceipt = false; delete bill.receiptDoneAt;
+  }
+
+  if (editId) {
+    if (!oldB) return;
+    ["hasReceipt", "receiptDoneAt", "receiptDeleted"].forEach(k => { if (bill[k] !== undefined) oldB[k] = bill[k]; else delete oldB[k]; });
+    oldB.editReq = { by: currentUserId, at: Date.now(), data: cl(bill) };
+    logAct(`Requested edit of bill "${bill.title}"`);
+  } else {
+    S.bills.unshift(bill);
+    logAct(`Added bill "${bill.title}" (Rf ${f(calcBill(bill).grandTotal)})`);
+  }
+  saveState();
+  if (editId) pushNotify([ADMIN_ID], "Bill edit request", `${getPerson(currentUserId).name} edited "${bill.title}" and needs your approval.`, "editreq-" + editId);
+  if (!editId) {
+    const payerName = getPerson(bill.payerId).name;
+    getBillDues(bill).forEach(d => pushNotify([d.fromId], "New bill: " + bill.title, `You owe Rf ${f(d.amount)} to ${payerName}.`, "bill-" + bill.id));
+  }
+  D = blankBill();
+  window.D = D;
+  if (editId) {
+    tab = "hist";
+    openBillId = bill.id;
+    showNotice("Your changes were sent to the admin for approval. The bill stays as it is until then.", "Edit sent");
+  } else {
+    tab = "dash";
+  }
+  render();
+  scrollTopMain();
+};
+
+window.openItemSheet = function(idx) {
+  const it = idx >= 0 ? D.items[idx] : null;
+  const pm = it && it.pm ? it.pm : "bill";
+  const q = it ? (it.q || 1) : 1;
+  const defaultSharers = it ? [...it.w] : [];
+
+  sheet = {
+    t: "item",
+    k: idx,
+    n: it ? it.n : "",
+    pm,
+    pr: it ? String(r2(pm === "unit" ? (+it.p || 0) / q : (+it.p || 0))) : "",
+    q,
+    w: defaultSharers
+  };
+  window.sheet = sheet;
+  render();
+  if (idx < 0) {
+    setTimeout(() => {
+      const inp = document.getElementById("isn");
+      if (inp) inp.focus();
+    }, 80);
+  }
+};
+
+const sheetItemTotal = () => r2((+sheet.pr || 0) * (sheet.pm === "unit" ? sheet.q : 1));
+
+window.updateItemSuggestions = function() {
+  const q = (sheet.n || "").trim().toLowerCase(), box = document.getElementById("its");
+  if (!box) return;
+  itMatches = q ? pastItems().filter(x => x.n.toLowerCase().includes(q) && x.n.toLowerCase() !== q).slice(0, 20) : [];
+  box.style.display = itMatches.length ? "block" : "none";
+  box.innerHTML = itMatches.map((x, i) => `<div class="li" onclick="pickPastItem(${i})" style="cursor:pointer;min-height:44px"><span>${esc(x.n)}</span><span class="mu">${mh(x.p)}</span></div>`).join("");
+};
+
+window.pickPastItem = function(i) {
+  const x = itMatches[i];
+  if (!x) return;
+  sheet.n = x.n;
+  sheet.pm = x.pm || "bill";
+  sheet.pr = String(x.p);
+  sheet.q = 1;
+  render();
+};
+
+window.toggleSheetPerson = function(id) {
+  const idx = sheet.w.indexOf(id);
+  if (idx < 0) sheet.w.push(id);
+  else sheet.w.splice(idx, 1);
+  render();
+};
+
+function itemSheetLiveText() {
+  const tot = sheetItemTotal(), q = sheet.q;
+  const incl = sheet.pm === "incl";
+  const gstOn = !!D.gstEnabled;
+  const base = incl ? r2(tot / (1 + GST_RATE / 100)) : tot;
+  const gstT = incl ? r2(tot - base) : (gstOn ? r2(tot * GST_RATE / 100) : 0);
+  const showGst = incl || gstOn;
+  const der = sheet.pm === "unit"
+    ? (tot > 0 ? `Bill price: <b>${mh(tot)}</b>` : "Bill price = unit price × quantity")
+    : incl
+    ? (tot > 0 ? `Price <b>${mh(tot)}</b> = ${mh(base)} + ${GST_RATE}% GST <b>${mh(gstT)}</b> (already included, not added again)${q > 1 ? ` · ${mh(tot / q)} each` : ""}` : `Enter the price including ${GST_RATE}% GST, as printed on the receipt`)
+    : (q > 1 && tot > 0 ? `Unit price: <b>${mh(tot / q)}</b>` : "Enter total item price from receipt");
+
+  const n = sheet.w.length;
+  const gRawT = incl ? r2(tot - base) : (gstOn ? base * GST_RATE / 100 : 0);
+  const totA = n ? alloc(Array(n).fill((base + gRawT) / n), r2(base + gRawT)) : [];
+  const gstA = totA.map(() => Math.round(gRawT / n * 100 + 1e-6) / 100);
+  const baseA = totA.map((v, i) => r2(v - gstA[i]));
+  const shares = n === 0
+    ? '<div class="li mu">Select who shared this item to preview split.</div>'
+    : sheet.w.map((id, i) => `<div class="li">
+          <span>${esc(getPerson(id).name)}${showGst && tot > 0 ? `<br><small>Item ${f(baseA[i])} + ${GST_RATE}% GST ${f(gstA[i])}</small>` : ""}</span>
+          <b>${mh(totA[i])}</b>
+        </div>`).join("") + `<div class="li"><b>Item Total${showGst ? ` (incl. ${GST_RATE}% GST)` : ""}</b><b>${mh(r2(base + gRawT))}</b></div>`;
+
+  return { der, shares };
+}
+
+window.updateItemSheetPreview = function() {
+  const { der, shares } = itemSheetLiveText();
+  const a = document.getElementById("itd"), b = document.getElementById("itp");
+  if (a) a.innerHTML = der;
+  if (b) b.innerHTML = shares;
+};
+
+window.saveSheetItem = function(addAnother) {
+  const total = sheetItemTotal();
+  if (!(total > 0)) return showNotice("Enter a valid price greater than 0.");
+  if (!sheet.w.length) return showNotice("Select at least one person who shared this item.");
+
+  const item = {
+    n: (sheet.n || "").trim() || "Item",
+    p: total,
+    q: sheet.q,
+    pm: sheet.pm,
+    w: [...sheet.w]
+  };
+
+  if (sheet.k < 0) D.items.push(item);
+  else D.items[sheet.k] = item;
+
+  if (addAnother) {
+    sheet = { t: "item", k: -1, n: "", pm: sheet.pm, pr: "", q: 1, w: [] };
+    window.sheet = sheet;
+    render();
+    setTimeout(() => {
+      const inp = document.getElementById("isn");
+      if (inp) inp.focus();
+    }, 80);
+  } else {
+    sheet = null;
+    window.sheet = null;
+    render();
+  }
+};
+
+window.deleteSheetItem = function() {
+  if (sheet && sheet.k >= 0) D.items.splice(sheet.k, 1);
+  sheet = null;
+  window.sheet = null;
+  render();
+};
+
+function renderSheetHtml() {
+  if (sheet && sheet.t === "pay") return `<div class="fp"><div class="w">${paySheet(sheet)}</div></div>`;
+  if (sheet && sheet.t === "receipt") return `<div class="fp"><div class="w">${receiptSheet(sheet)}</div></div>`;
+  if (sheet && sheet.t === "review") return `<div class="fp"><div class="w">${reviewSheet(sheet)}</div></div>`;
+  if (!sheet || sheet.t !== "item") return "";
+  const s = sheet, unit = s.pm === "unit";
+  const lastItem = s.k < 0 && D.items.length ? D.items[D.items.length - 1] : null;
+  const { der, shares } = itemSheetLiveText();
+
+  return `<div class="fp"><div class="w">
+    ${headB('style="margin-top:6px" onclick="sheet=null;render()"', "‹ Cancel", s.k < 0 ? "Add Item" : "Edit Item", "Enter price and select who shared it")}
+    <div style="position:relative">
+      <div class="l vis">
+        <div class="li"><span>Item name</span><input id="isn" autocomplete="off" placeholder="e.g. Grilled Fish, Coffee" value="${esc(s.n)}" oninput="sheet.n=this.value;updateItemSuggestions()"></div>
+      </div>
+      <div id="its" class="dd"></div>
+    </div>
+
+    <div class="sh">Price Mode</div>
+    ${seg([["bill", "Bill Price"], ["unit", "Unit × Qty"], ["incl", "Incl. GST"]], s.pm, "((v)=>{sheet.pm=v;render()})")}
+    <div class="l" style="margin-top:10px">
+      <div class="li"><span>${unit ? "Unit price" : s.pm === "incl" ? "Price incl. GST" : "Bill price"}</span><input type="number" inputmode="decimal" step="any" placeholder="0.00" value="${esc(s.pr)}" oninput="sheet.pr=this.value;updateItemSheetPreview()"></div>
+      <div class="li"><span>Quantity</span><span class="step"><button type="button" class="pill" onclick="sheet.q=Math.max(1,sheet.q-1);render()">−</button><b>${s.q}</b><button type="button" class="pill" onclick="sheet.q++;render()">+</button></span></div>
+      <div class="li"><span class="mu" id="itd">${der}</span></div>
+    </div>
+
+    <div class="sh">Who shared this item?</div>
+    <div class="chips" style="margin:0 0 6px">
+      <button type="button" class="pill" onclick="sheet.w=S.people.map(p=>p.id);render()">Everyone</button>
+      ${lastItem ? `<button type="button" class="pill" onclick="sheet.w=[...${JSON.stringify(lastItem.w)}];render()">Same as last</button>` : ""}
+      <button type="button" class="pill r" onclick="sheet.w=[];render()">Clear</button>
+    </div>
+    ${personPicker(s.w, id => `toggleSheetPerson(${id})`)}
+
+    <div class="sh">Split Preview</div>
+    <div class="l" id="itp">${shares}</div>
+
+    <div class="row2" style="margin-top:16px">
+      ${s.k < 0
+        ? `<button type="button" class="btn sec" onclick="saveSheetItem(true)">Add &amp; Next</button>`
+        : `<button type="button" class="btn red" onclick="deleteSheetItem()">Delete</button>`}
+      <button type="button" class="btn" onclick="saveSheetItem(false)">${s.k < 0 ? "Add Item" : "Save"}</button>
+    </div>
+  </div></div>`;
+}
+
+function billStatus(b) {
+  const d = getBillDues(b);
+  const pending = d.filter(x => !x.isSettled);
+  if (d.length === 0 || pending.length === 0) return { label: "Settled", cls: "ok", sub: "" };
+  return {
+    label: `${pending.length} pending`,
+    cls: "no",
+    sub: pending.map(x => `${getPerson(x.fromId).name} owes ${mh(x.amount)}`).join(" · ")
+  };
+}
+
+function viewHistory() {
+  if (openBillId !== null) return viewBillDetail(openBillId);
+
+  let h = headB('style="margin-top:6px" onclick="go(\'dash\')"', "‹ Overview", "Bills", `${liveBills().length} saved bill${liveBills().length === 1 ? "" : "s"}`);
+  h += `<div class="l"><div class="li"><input type="search" placeholder="Search place, trip, item or person" value="${esc(histQuery)}" oninput="histQuery=this.value;document.getElementById('hl').innerHTML=renderHistoryList()" style="text-align:left"></div></div>`;
+  h += `<div id="hl">${renderHistoryList()}</div>`;
+  return h;
+}
+
+window.renderHistoryList = function() {
+  const q = histQuery.trim().toLowerCase();
+  const filtered = q
+    ? liveBills().filter(b => [
+        b.title, b.trip, getPerson(b.payerId).name,
+        ...(b.items || []).map(i => i.n)
+      ].join(" ").toLowerCase().includes(q))
+    : liveBills();
+
+  if (!filtered.length) {
+    return `<div class="l" style="margin-top:14px"><div class="li mu">${q ? "No matching bills found." : "No bills saved yet. Create one from the Overview."}</div></div>`;
+  }
+
+  let h = "";
+  const tripTotals = {};
+  liveBills().forEach(b => {
+    const k = b.trip || "General";
+    tripTotals[k] = (tripTotals[k] || 0) + calcBill(b).grandTotal;
+  });
+  if (!q && Object.keys(tripTotals).length > 1) {
+    h += `<div class="sh">Totals by Trip</div><div class="l">${Object.entries(tripTotals).map(([k, v]) => `<div class="li"><span>${esc(k)}</span><b>${mh(v)}</b></div>`).join("")}</div>`;
+  }
+
+  const byDate = {};
+  filtered.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.id - a.id).forEach(b => {
+    const d = b.date || "Unknown";
+    (byDate[d] = byDate[d] || []).push(b);
+  });
+
+  h += Object.keys(byDate).sort().reverse().map(d => {
+    const daySum = sum(byDate[d].map(b => calcBill(b).grandTotal));
+    return `<div class="sh" style="display:flex;justify-content:space-between"><span>${dayLabel(d)}</span><span>${mh(daySum)}</span></div>
+    <div class="l">${byDate[d].map(b => {
+      const c = calcBill(b), st = billStatus(b), payer = getPerson(b.payerId);
+      return `<div class="li col" onclick="openBill(${b.id})" style="cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+          <div style="flex:1;min-width:0">
+            <b>${esc(b.title)}</b>${b.trip ? `<span class="cp">${esc(b.trip)}</span>` : ""}${b.gstEnabled ? `<span class="cp">8% GST</span>` : ""}
+            <div class="mu">${shortDate(d)} · paid by ${esc(payer.name)}</div>
+          </div>
+          <div style="text-align:right;flex:none">
+            <b>${mh(c.grandTotal)}</b><br>
+            <span class="bd ${st.cls}">${st.label}</span>
+          </div>
+        </div>
+        ${st.sub ? `<div class="mu" style="margin-top:5px">${st.sub}</div>` : ""}
+      </div>`;
+    }).join("")}</div>`;
+  }).join("");
+
+  return h;
+};
+
+function viewBillDetail(id) {
+  const b = S.bills.find(x => x.id === id);
+  if (!b || (b.delReq && !isAdmin())) { openBillId = null; return viewHistory(); }
+
+  const c = calcBill(b);
+  const payer = getPerson(b.payerId);
+  const activeRows = c.rows.filter(r => r.tot > 0.004);
+  const dues = getBillDues(b);
+
+  let h = headB(
+    'style="margin-top:6px" onclick="closeBill()"',
+    billFrom ? "‹ Back" : "‹ Bills",
+    esc(b.title),
+    `${shortDate(b.date)} · Paid by ${esc(payer.name)}${b.trip ? " · " + esc(b.trip) : ""}`
+  );
+
+  h += `<div class="l">
+    <div class="li"><span>Items subtotal</span><b>${mh(c.totalSub)}</b></div>
+    <div class="li"><span>8% Fixed GST</span><b>${(b.gstEnabled || c.totalGst > 0) ? mh(c.totalGst) : "Disabled"}</b></div>
+    ${+b.scAmt !== 0 ? `<div class="li"><span>Service charge</span><b>${mh(+b.scAmt)}</b></div>` : ""}
+    ${+b.other !== 0 ? `<div class="li"><span>Other charges</span><b>${mh(+b.other)}</b></div>` : ""}
+    <div class="li"><b>Grand Total</b><b style="font-size:20px">${mh(c.grandTotal)}</b></div>
+  </div>`;
+
+  h += `<div class="sh">Per-Person Breakdown</div>
+  <div class="l">${activeRows.map(r => `
+    <div class="li">
+      <span style="display:flex;gap:10px;align-items:center">
+        <span class="dot" style="--c:${r.person.color}">${esc(initials(r.person.name))}</span>
+        <span>
+          <b>${esc(r.person.name)}</b>${r.personId === b.payerId ? '<span class="cp">paid bill</span>' : ""}<br>
+          <small>Items ${f(r.sub)}${(b.gstEnabled || r.gst > 0.004) ? ` + 8% GST ${f(r.gst)}` : ""}${Math.abs(r.extra) > 0.004 ? ` + Extra ${f(r.extra)}` : ""}</small>
+        </span>
+      </span>
+      <b>${mh(r.tot)}</b>
+    </div>
+  `).join("")}</div>`;
+
+  if (dues.length > 0) {
+    const me = currentUserId;
+    h += `<div class="sh">Settlement Status (Owed to ${esc(payer.name)})</div>
+    <div class="l">${dues.map(d => {
+      const p = getPerson(d.fromId), pend = payOf(b.id, d.fromId);
+      const rej = !d.isSettled && !pend && S.payments.some(x => x.status === "rejected" && x.fromId === d.fromId && x.billIds.includes(b.id) && !x.ack);
+      let act;
+      if (d.isSettled) {
+        const cp = S.payments.find(x => x.status === "confirmed" && x.fromId === d.fromId && x.billIds.includes(b.id));
+        const slipBtn = cp ? `<button class="pill" onclick="openPayment(${cp.id})">View details</button>` : "";
+        act = `<span style="display:flex;gap:6px;align-items:center">${slipBtn}${me === b.payerId ? `<button class="pill g" onclick="undoSettled(${b.id},${d.fromId})">Settled ✓</button>` : `<span class="bd ok">Settled</span>`}</span>`;
+      }
+      else if (pend) act = `<button class="pill" onclick="openPayment(${pend.id})">${me === b.payerId ? "Review &amp; confirm" : "Awaiting confirmation"}</button>`;
+      else if (me === d.fromId) act = `<button class="pill solid" onclick="openPay(${b.payerId},${b.id})">Pay &amp; attach slip</button>`;
+      else if (me === b.payerId) act = `<button class="pill" onclick="markReceived(${b.id},${d.fromId})">Mark received</button>`;
+      else act = `<span class="bd no">Unpaid</span>`;
+      return `<div class="li"><span><b>${esc(p.name)}</b>${d.fromId === me ? '<span class="cp">you</span>' : ""}<br><small>${mh(d.amount)}</small>${rej ? '<br><small class="neg">Previous payment was rejected</small>' : ""}</span>${act}</div>`;
+    }).join("")}</div>`;
+  }
+
+  if (b.editReq) h += `<div class="l" style="margin-top:10px"><div class="li"><span>⏳ <b>Edit waiting for admin approval</b><br><small>This bill keeps its current values until approved.</small></span></div></div>`;
+  const remDues = dues.filter(d => !d.isSettled);
+  if (currentUserId === b.payerId && remDues.length) {
+    h += `<div class="sh">Reminders</div><div class="l">
+      <div class="li"><span><b>Send reminder now</b><br><small>${remDues.map(d => esc(getPerson(d.fromId).name)).join(", ")} · ${remindsLeft(b)} of 2 left today</small></span><button class="pill ${remindsLeft(b) > 0 ? "solid" : ""}" ${remindsLeft(b) > 0 ? "" : 'style="opacity:.5"'} onclick="remindNow(${b.id})">Remind</button></div>
+    </div>`;
+  }
+
+  if (b.hasReceipt) {
+    h += `<div class="sh">Receipt photo</div><div class="l"><div class="li"><span>Receipt attached<br><small>Deleted 2 days after the bill is fully settled</small></span><button class="pill" onclick="openReceipt(${b.id})">View</button></div></div>`;
+  } else if (b.receiptDeleted) {
+    h += `<div class="sh">Receipt photo</div><div class="l"><div class="li mu">The receipt photo was deleted 2 days after the bill was settled.</div></div>`;
+  }
+
+  h += `<div class="sh">Items (${(b.items || []).length})</div>
+  <div class="l">${(b.items || []).map(it => {
+    const names = (it.w || []).map(pid => getPerson(pid).name).join(", ") || "Nobody";
+    return `<div class="li">
+      <span><b>${esc(it.n || "Item")}</b>${(it.q || 1) > 1 ? ` <small>×${it.q}</small>` : ""}${it.pm === "incl" ? '<span class="cp">incl. GST</span>' : ""}<br><small>${esc(names)}</small></span>
+      <b>${mh(+it.p || 0)}</b>
+    </div>`;
+  }).join("")}</div>`;
+
+  h += `<div class="row2" style="margin-top:18px">
+    <button class="btn sec" onclick="useBillAsTemplate(${b.id})">Use as Template</button>
+    <button class="btn sec" onclick="editSavedBill(${b.id})">Edit Bill</button>
+  </div>
+  <div style="margin-top:10px">
+    <button class="btn sec" style="color:var(--red)" onclick="deleteSavedBill(${b.id})">Delete Bill</button>
+  </div>`;
+
+  return h;
+}
+
+window.editSavedBill = function(id) {
+  const b = S.bills.find(x => x.id === id);
+  if (!b) return;
+  D = cl(b);
+  D.editId = id;
+  window.D = D;
+  markClean();
+  openBillId = null;
+  tab = "new";
+  render();
+  scrollTopMain();
+};
+
+window.useBillAsTemplate = function(id) {
+  const b = S.bills.find(x => x.id === id);
+  if (!b) return;
+  D = blankBill();
+  D.title = b.title;
+  D.trip = b.trip || "";
+  D.payerId = b.payerId;
+  D.gstEnabled = !!b.gstEnabled;
+  D.scAmt = +b.scAmt || 0;
+  D.scMode = b.scMode || "ord";
+  D.other = +b.other || 0;
+  D.items = cl(b.items || []);
+  window.D = D;
+  markClean();
+  openBillId = null;
+  tab = "new";
+  render();
+  scrollTopMain();
+};
+
+window.deleteSavedBill = async function(id) {
+  const b = S.bills.find(x => x.id === id);
+  if (!b) return;
+  if (b.delReq) return showNotice("A deletion request for this bill is already waiting for approval.", "Already requested");
+  if (!(await showConfirm("Send a request to delete this bill? It will be hidden until the admin approves or rejects it on the Admin page.", "Request deletion", "Send request", true))) return;
+  b.delReq = { by: currentUserId, at: Date.now() };
+  logAct(`Requested deletion of bill "${b.title}"`);
+  saveState();
+  pushNotify([ADMIN_ID], "Bill deletion request", `${getPerson(currentUserId).name} asked to delete "${b.title}".`, "delreq-" + id);
+  openBillId = null; render();
+};
+
+/* Remove a bill completely: the bill, its share inside any payments, and orphaned payments + slips */
+async function purgeBill(id) {
+  const b = S.bills.find(x => x.id === id);
+  if (!b) return;
+  const dues = getBillDues(b);
+  logAct(`Deleted bill "${b.title}"`);
+  if (b.hasReceipt) set(ref(db, "splitmate/receipts/" + id), null).catch(() => {});
+  const gone = [];
+  S.payments.forEach(p => {
+    if (p.offsets && p.offsets.some(o => o.billId === id)) {
+      const o = p.offsets.find(x => x.billId === id);
+      p.offsets = p.offsets.filter(x => x.billId !== id);
+      p.offsetTotal = r2(Math.max(0, (p.offsetTotal || 0) - o.amount));
+      p.amount = r2(p.amount + o.amount);
+    }
+    if (!p.billIds.includes(id)) return;
+    const d = dues.find(x => x.fromId === p.fromId);
+    p.billIds = p.billIds.filter(x => x !== id);
+    if (!p.billIds.length) gone.push(p); else p.amount = r2(Math.max(0, p.amount - (d ? d.amount : 0))); if (p.gross) p.gross = r2(Math.max(0, p.gross - (d ? d.amount : 0)));
+  });
+  await Promise.all(gone.map(p => p.hasSlip ? set(ref(db, "splitmate/slips/" + p.id), null).catch(() => {}) : null));
+  const goneIds = new Set(gone.map(p => p.id));
+  S.payments = S.payments.filter(p => !goneIds.has(p.id));
+  S.bills = S.bills.filter(x => x.id !== id);
+  saveState();
+}
+window.approveBillDelete = async function(id) {
+  const b = S.bills.find(x => x.id === id);
+  if (!b || !isAdmin()) return;
+  if (!(await showConfirm(`Permanently delete "${b.title}" with all its details and slips?`, "Delete bill", "Delete", true))) return;
+  const by = b.delReq && b.delReq.by, title = b.title;
+  await purgeBill(id);
+  render();
+  if (by) pushNotify([by], "Bill deleted", `The admin approved deleting "${title}".`, "delreq-" + id);
+};
+window.rejectBillDelete = function(id) {
+  const b = S.bills.find(x => x.id === id);
+  if (!b || !isAdmin()) return;
+  const by = b.delReq && b.delReq.by;
+  delete b.delReq;
+  logAct(`Declined deletion of bill "${b.title}" (restored)`);
+  saveState(); render();
+  if (by) pushNotify([by], "Deletion declined", `The admin kept "${b.title}". The bill is restored.`, "delreq-" + id);
+};
+window.approveBillEdit = async function(id) {
+  const b = S.bills.find(x => x.id === id);
+  if (!b || !b.editReq || !isAdmin()) return;
+  if (!(await showConfirm(`Apply the requested changes to "${b.title}"?`, "Approve edit", "Approve", false))) return;
+  const q = b.editReq, nb = { ...cl(q.data), id: b.id, settled: b.settled ? cl(b.settled) : {} };
+  ["remindSent", "hasReceipt", "receiptDoneAt", "receiptDeleted"].forEach(k => { if (b[k] !== undefined) nb[k] = b[k]; });
+  S.bills = S.bills.map(x => x.id === id ? nb : x);
+  logAct(`Approved edit of bill "${nb.title}"`);
+  saveState(); render();
+  if (q.by) pushNotify([q.by], "Edit approved", `Your changes to "${nb.title}" were approved.`, "editreq-" + id);
+};
+window.rejectBillEdit = function(id) {
+  const b = S.bills.find(x => x.id === id);
+  if (!b || !b.editReq || !isAdmin()) return;
+  const by = b.editReq.by;
+  delete b.editReq;
+  logAct(`Rejected edit of bill "${b.title}"`);
+  saveState(); render();
+  if (by) pushNotify([by], "Edit rejected", `The admin kept "${b.title}" unchanged.`, "editreq-" + id);
+};
+const pendingCount = () => S.bills.filter(b => b.delReq || b.editReq).length;
+function approvalsBanner() {
+  if (!isAdmin() || !pendingCount()) return "";
+  return `<div class="l" style="margin-top:12px;border:1.5px solid var(--red)"><div class="li" onclick="go('admin')" style="cursor:pointer"><span><b class="neg">${pendingCount()} approval${pendingCount() === 1 ? "" : "s"} waiting</b><br><small>Bill edits and deletions need your decision</small></span><span class="pill r" style="box-shadow:inset 0 0 0 1.5px var(--red)">Review ›</span></div></div>`;
+}
+function approvalsHtml() {
+  if (!isAdmin()) return "";
+  const dels = S.bills.filter(b => b.delReq), eds = S.bills.filter(b => b.editReq);
+  if (!dels.length && !eds.length) return `<div class="sh">Pending approvals</div><div class="l"><div class="li mu">Nothing is waiting for approval.</div></div>`;
+  let h = "";
+  if (eds.length) h += `<div class="sh" style="color:var(--red)">Edit requests (${eds.length})</div><div class="l" style="border:1.5px solid var(--red)">${eds.map(b => {
+    const q = b.editReq, d = q.data, chg = [];
+    if (d.title !== b.title) chg.push(`Title: ${esc(b.title)} → ${esc(d.title)}`);
+    if (d.date !== b.date) chg.push(`Date: ${esc(b.date)} → ${esc(d.date)}`);
+    if (d.payerId !== b.payerId) chg.push(`Paid by: ${esc(getPerson(b.payerId).name)} → ${esc(getPerson(d.payerId).name)}`);
+    if ((d.items || []).length !== (b.items || []).length) chg.push(`Items: ${(b.items || []).length} → ${(d.items || []).length}`);
+    const o = calcBill(b).grandTotal, n = calcBill(d).grandTotal;
+    return `<div class="li col" style="align-items:stretch;gap:8px">
+      <div onclick="openBill(${b.id},'dash')" style="cursor:pointer"><b>${esc(b.title)}</b><br><small>Edited by ${esc(getPerson(q.by).name)} · ${shortDate(ldate(new Date(q.at)))}</small><br><span>${mh(o)} → <b>${mh(n)}</b></span>${chg.length ? `<br><small class="mu">${chg.join(" · ")}</small>` : ""}</div>
+      <div class="row2"><button class="pill r" style="box-shadow:inset 0 0 0 1.5px var(--red)" onclick="rejectBillEdit(${b.id})">Reject</button><button class="pill g" onclick="approveBillEdit(${b.id})">Approve</button></div></div>`;
+  }).join("")}</div>`;
+  if (dels.length) h += `<div class="sh" style="color:var(--red)">Deletion requests (${dels.length})</div><div class="l" style="border:1.5px solid var(--red)">${dels.map(b => `<div class="li col" style="align-items:stretch;gap:8px">
+    <div onclick="openBill(${b.id},'dash')" style="cursor:pointer"><b>${esc(b.title)}</b> <span class="mu">${mh(calcBill(b).grandTotal)}</span><br><small>Requested by ${esc(getPerson(b.delReq.by).name)} · ${shortDate(ldate(new Date(b.delReq.at)))}</small></div>
+    <div class="row2"><button class="pill g" onclick="rejectBillDelete(${b.id})">Reject &amp; restore</button><button class="pill r" style="box-shadow:inset 0 0 0 1.5px var(--red)" onclick="approveBillDelete(${b.id})">Agree &amp; delete</button></div></div>`).join("")}</div>`;
+  return h;
+}
+
+function viewPeopleAndData() {
+  const me = getPerson(currentUserId);
+  let h = head("User account and settings", `Signed in as ${esc(me.name)}`);
+
+  h += `<div class="sh">My Account</div>
+  <div class="l">
+    <div class="li">
+      <span style="display:flex;align-items:center;gap:10px">
+        <span class="dot" style="--c:${me.color}">${esc(initials(me.name))}</span>
+        <span><b>${esc(me.name)}</b>${isAdmin() ? '<span class="cp">admin</span>' : ""}<br><small>PIN protected profile</small></span>
+      </span>
+      <button class="pill" onclick="promptChangeMyPin()">Change PIN</button>
+    </div>
+    <div class="li">
+      <span><b>Payment details</b><br><small>${me.acct || me.phone ? esc([me.acct, me.phone].filter(Boolean).join(" · ")) : "Add account &amp; phone so others can pay you"}</small></span>
+      <button class="pill" onclick="editMyPayInfo()">${me.acct || me.phone ? "Edit" : "Add"}</button>
+    </div>
+    <div class="li" onclick="logoutUser()" style="cursor:pointer">
+      <span class="neg">Log out / Switch user</span>
+      <span class="mu">›</span>
+    </div>
+  </div>`;
+
+  h += pushSection();
+
+  if (isAdmin()) {
+    h += `<div class="sh">Admin</div>
+    <div class="l"><div class="li" onclick="go('admin')" style="cursor:pointer"><span><b>Admin</b><br><small>Members, new users and defaults</small></span><span class="mu">›</span></div></div>`;
+  }
+
+  return h;
+}
+
+window.resetUserPin = async function(id) {
+  if (!isAdmin()) return;
+  const u = S.people.find(x => x.id === id);
+  if (!u) return;
+  const def = (FIXED_USERS.find(x => x.id === id) || {}).defaultPin || "1234";
+  if (!(await showConfirm(`Reset ${u.name}'s PIN to the default (${def})? They will be asked to choose a new PIN the next time they open the app.`, "Reset PIN", "Reset", true))) return;
+  u.pin = def; u.mustChange = true;
+  logAct(`Reset PIN for ${u.name}`);
+  saveState(); render();
+  pushNotify([id], "PIN reset", "The admin reset your PIN. You'll set a new one next time you open SplitMate.", "pinreset-" + id);
+  showNotice(`${u.name}'s PIN was reset to ${def}. They must choose a new PIN at next sign-in.`, "PIN reset");
+};
+
+function viewAdmin() {
+  let h = headB('style="margin-top:6px" onclick="go(\'people\')"', "‹ Account", "Admin", "Approvals, members and defaults");
+  h += approvalsHtml();
+
+  h += `<div class="sh">New user</div>
+  <div class="l"><div class="li" onclick="promptAddUser()" style="cursor:pointer"><span><b>Add new user</b><br><small>Create a member with a starting PIN</small></span><span class="pill solid">+ Add</span></div></div>`;
+
+  h += `<div class="sh">Group Members (${S.people.length})</div>
+  <div class="l">
+    ${S.people.map(p => `
+      <div class="li">
+        <span style="display:flex;align-items:center;gap:10px">
+          <span class="dot" style="--c:${p.color}">${esc(initials(p.name))}</span>
+          <span><b>${esc(p.name)}</b>${p.id === ADMIN_ID ? '<span class="cp">admin</span>' : ""}${p.id === currentUserId ? '<span class="cp">you</span>' : ""}</span>
+        </span>
+        <button class="pill r" style="box-shadow:inset 0 0 0 1.5px var(--red)" onclick="resetUserPin(${p.id})">Reset PIN</button>
+      </div>
+    `).join("")}
+  </div>`;
+
+  h += `<div class="sh">Defaults</div>
+  <div class="l">
+    <div class="li">
+      <span>Enable 8% GST on new bills</span>
+      ${sw(!!S.settings.defaultGst, "S.settings.defaultGst=this.checked;saveState();render()")}
+    </div>
+  </div>`;
+
+  const lg = (S.log || []).slice(0, 150);
+  h += `<div class="sh">Activity log · last 2 days</div><div class="l">${lg.length ? lg.map(e => `<div class="li col"><div><b>${esc(getPerson(e.by).name)}</b> ${esc(e.text)}</div><small class="mu">${new Date(e.at).toLocaleString("en", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}</small></div>`).join("") : '<div class="li mu">No activity yet.</div>'}</div><div class="mu" style="font-size:12px;margin:6px 14px 0">Entries are removed automatically after 2 days.</div>`;
+
+  return h;
+}
+
+/* ==========================================================================
+   10. INLINE-HANDLER BRIDGE (module variables <-> window, so onclick works)
+   ========================================================================== */
+const expose = (n, g, st) => Object.defineProperty(window, n, { get: g, set: st, configurable: true });
+expose("S", () => S, v => { S = v; });
+expose("D", () => D, v => { D = v; });
+expose("sheet", () => sheet, v => { sheet = v; });
+expose("tab", () => tab, v => { tab = v; });
+expose("openBillId", () => openBillId, v => { openBillId = v; });
+expose("tripFilter", () => tripFilter, v => { tripFilter = v; });
+expose("histQuery", () => histQuery, v => { histQuery = v; });
+expose("authPinInput", () => authPinInput, v => { authPinInput = v; });
+expose("authError", () => authError, v => { authError = v; });
+expose("dlg", () => dlg, v => { dlg = v; });
+Object.assign(window, { blankBill, applyTheme, saveState, calcBill, getPerson });
+
+/* ==========================================================================
+   11. PAYMENTS, SLIPS & PAYER CONFIRMATION
+   ========================================================================== */
+let billFrom = null;
+const METHODS = { bank: "Bank transfer", cash: "Cash", other: "Other" };
+const payById = id => S.payments.find(p => p.id === id);
+const payOf = (billId, fromId) => S.payments.find(p => p.status === "pending" && ((p.fromId === fromId && p.billIds.includes(billId)) || (p.offsets || []).some(o => o.billId === billId && o.personId === fromId)));
+/* bills where `other` owes `me` (can be set off against what I owe `other`) */
+const offsetDues = (me, other) => pairDues(other, me).filter(d => !payOf(d.bill.id, other));
+const pairDues = (from, to) => liveBills()
+  .filter(b => (tripFilter === "All" || (b.trip || "") === tripFilter) && b.payerId === to)
+  .flatMap(b => getBillDues(b).filter(d => d.fromId === from && !d.isSettled));
+
+function notifCount() {
+  const me = currentUserId;
+  return (isAdmin() ? pendingCount() : 0) + S.payments.filter(p => (p.toId === me && p.status === "pending") || (p.fromId === me && p.status === "rejected" && !p.ack)).length
+    + S.people.filter(p => p.id !== me && pairDues(me, p.id).some(d => !payOf(d.bill.id, me))).length;
+}
+
+function viewNotifs(me) {
+  let h = "";
+  const owe = S.people.filter(p => p.id !== me).map(p => {
+    const free = pairDues(me, p.id).filter(d => !payOf(d.bill.id, me));
+    return { p, free, amt: r2(sum(free.map(d => d.amount))) };
+  }).filter(x => x.free.length);
+  const totalOwe = r2(sum(owe.map(x => x.amt)));
+  if (totalOwe > 0.004) {
+    h += `<div class="sh" style="color:var(--red)">You owe ${mh(totalOwe)}</div>
+    <div class="l" style="border:1.5px solid var(--red)">${owe.map(x => `<div class="li">
+      <span style="display:flex;align-items:center;gap:10px"><span class="dot" style="--c:${x.p.color}">${esc(initials(x.p.name))}</span>
+        <span>Pay <b>${esc(x.p.name)}</b><br><small>${x.free.length} bill${x.free.length === 1 ? "" : "s"}</small></span></span>
+      <span style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><b class="neg">${mh(x.amt)}</b>
+        <button class="pill solid" onclick="openPay(${x.p.id})">Pay &amp; attach slip</button></span>
+    </div>`).join("")}</div>`;
+  }
+  const toConfirm = S.payments.filter(p => p.toId === me && p.status === "pending");
+  if (toConfirm.length) {
+    h += `<div class="sh" style="color:var(--ac)">Confirm payments (${toConfirm.length})</div><div class="l" style="border:1.5px solid var(--ac)">${toConfirm.map(p => `<div class="li">
+      <span><b>${esc(getPerson(p.fromId).name)}</b> sent <b>${mh(p.amount)}</b>${p.offsets && p.offsets.length ? ` <small>(+ ${mh(p.offsetTotal)} set off)</small>` : ""}<br><small>${esc(p.method)} · ${p.billIds.length} bill${p.billIds.length === 1 ? "" : "s"}${p.hasSlip ? " · slip attached" : ""}</small></span>
+      <button class="pill g" onclick="openPayment(${p.id})">Review</button></div>`).join("")}</div>`;
+  }
+  const mine = S.payments.filter(p => p.fromId === me && (p.status === "pending" || (p.status === "rejected" && !p.ack)));
+  if (mine.length) {
+    h += `<div class="sh">Your payments</div><div class="l">${mine.map(p => `<div class="li">
+      <span>${p.status === "pending" ? `Waiting for <b>${esc(getPerson(p.toId).name)}</b> to confirm` : `<b>${esc(getPerson(p.toId).name)}</b> rejected`} <b>${mh(p.amount)}</b>${p.reason ? `<br><small class="neg">${esc(p.reason)}</small>` : ""}</span>
+      <span style="display:flex;gap:6px"><button class="pill" onclick="openPayment(${p.id})">View</button>${p.status === "rejected" ? `<button class="pill r" onclick="ackPay(${p.id})">Dismiss</button>` : ""}</span></div>`).join("")}</div>`;
+  }
+  return h;
+}
+
+window.openBill = function(id, from) {
+  sheet = null;
+  billFrom = from && from !== "hist" ? from : null;
+  openBillId = id;
+  tab = "hist";
+  render();
+  scrollTopMain();
+};
+window.closeBill = function() {
+  openBillId = null;
+  if (billFrom) { tab = billFrom; billFrom = null; }
+  render();
+  scrollTopMain();
+};
+window.cancelEdit = async function() {
+  if (billDirty() && !(await confirmLeaveBill())) return;
+  const id = D && D.editId;
+  D = blankBill();
+  if (id) { tab = "hist"; openBillId = id; } else tab = "dash";
+  render();
+  scrollTopMain();
+};
+
+window.openPay = function(toId, billId) {
+  const dues = pairDues(currentUserId, toId).filter(d => !payOf(d.bill.id, currentUserId));
+  if (!dues.length) return showNotice("Nothing left to pay here. A payment may already be waiting for confirmation.", "No payment due");
+  sheet = { t: "pay", toId, sel: billId && dues.some(d => d.bill.id === billId) ? [billId] : dues.map(d => d.bill.id), method: "bank", note: "", slip: null, busy: false, off: [] };
+  render();
+};
+window.toggleOffSel = function(id) {
+  const i = sheet.off.indexOf(id);
+  if (i < 0) sheet.off.push(id); else sheet.off.splice(i, 1);
+  render();
+};
+window.togglePaySel = function(id) {
+  const i = sheet.sel.indexOf(id);
+  if (i < 0) sheet.sel.push(id); else sheet.sel.splice(i, 1);
+  render();
+};
+window.pickSlip = function(inp) {
+  const file = inp.files && inp.files[0];
+  if (!file) return;
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => {
+    const k = Math.min(1, 1000 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    if (sheet && sheet.t === "pay") { sheet.slip = c.toDataURL("image/jpeg", 0.7); render(); }
+  };
+  img.onerror = () => showNotice("Could not read that image. Please try another photo.", "Slip error");
+  img.src = url;
+};
+
+const fq = q => String(r2(q));
+function userShare(b, uid) {
+  const r = calcBill(b).rows.find(x => x.personId === uid);
+  if (!r || r.tot <= 0) return null;
+  const its = (b.items || []).filter(it => (it.w || []).includes(uid) && +it.p > 0);
+  const sh = alloc(its.map(it => itemBase(it) / it.w.length), r.sub);
+  const gRaw = its.map((it, i) => it.pm === "incl" ? r2((+it.p || 0) - itemBase(it)) / it.w.length : (b.gstEnabled ? sh[i] * GST_RATE / 100 : 0));
+  const gA = alloc(gRaw, r.gst);
+  const lines = its.map((it, i) => ({ n: it.n || "Item", q: (+it.q || 1) / it.w.length, shared: it.w.length, amt: sh[i], gst: gA[i], tot: r2(sh[i] + gA[i]), unit: itemBase(it) / (+it.q || 1), inc: it.pm === "incl" }));
+  return { lines, qty: r2(sum(lines.map(l => l.q))), sub: r.sub, gst: r.gst, extra: r.extra, tot: r.tot, gstOn: !!b.gstEnabled };
+}
+const shLn = (l, v, bold) => `<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:2px 0;${bold ? "font-weight:700;border-top:.5px solid var(--bd);margin-top:4px;padding-top:6px" : ""}"><span>${l}</span><span>${v}</span></div>`;
+
+function consumedHtml(b, uid) {
+  const u = userShare(b, uid);
+  if (!u) return "";
+  return `<div style="margin-top:10px;padding-top:8px;border-top:.5px solid var(--bd)">
+    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px">
+      <thead><tr style="color:var(--mu);text-align:right"><th style="text-align:left;font-weight:600;padding:3px 4px 3px 0">Item</th><th style="font-weight:600;padding:3px 4px">Qty</th><th style="font-weight:600;padding:3px 4px">Unit price</th><th style="font-weight:600;padding:3px 4px">GST</th><th style="font-weight:600;padding:3px 0 3px 4px">Total</th></tr></thead>
+      <tbody>${u.lines.map(l => `<tr style="text-align:right;border-top:.5px solid var(--bd)"><td style="text-align:left;padding:5px 4px 5px 0">${esc(l.n)}${l.shared > 1 ? `<br><small class="mu">shared by ${l.shared}</small>` : ""}</td><td style="padding:5px 4px">${fq(l.q)}</td><td style="padding:5px 4px">${f(l.unit)}</td><td style="padding:5px 4px">${f(l.gst)}</td><td style="padding:5px 0 5px 4px"><b>${f(l.tot)}</b></td></tr>`).join("")}</tbody>
+    </table></div><div class="mu" style="font-size:11px;margin:2px 0 4px">Unit price is before GST</div>
+    ${shLn("Qty consumed", fq(u.qty), true)}
+    ${shLn("Items subtotal", f(u.sub))}
+    ${shLn(`GST ${GST_RATE}%`, (u.gstOn || u.gst > 0.004) ? f(u.gst) : "Off")}
+    ${Math.abs(u.extra) > 0.004 ? shLn("Service / other share", f(u.extra)) : ""}
+    ${shLn("Total", f(u.tot), true)}
+  </div>`;
+}
+
+function paySheet(s) {
+  const to = getPerson(s.toId);
+  const dues = pairDues(currentUserId, s.toId).filter(d => !payOf(d.bill.id, currentUserId));
+  const total = r2(sum(dues.filter(d => s.sel.includes(d.bill.id)).map(d => d.amount)));
+  const offs = offsetDues(currentUserId, s.toId);
+  const offSel = offs.filter(d => (s.off || []).includes(d.bill.id));
+  const offTotal = r2(sum(offSel.map(d => d.amount)));
+  const net = r2(total - offTotal);
+  const slipReq = s.method !== "cash" && net > 0.004;
+  const shs = dues.filter(d => s.sel.includes(d.bill.id)).map(d => userShare(d.bill, currentUserId)).filter(Boolean);
+  const agg = { qty: r2(sum(shs.map(x => x.qty))), sub: r2(sum(shs.map(x => x.sub))), gst: r2(sum(shs.map(x => x.gst))), extra: r2(sum(shs.map(x => x.extra))) };
+  return `${headB('style="margin-top:6px" onclick="sheet=null;render()"', "‹ Cancel", "Pay " + esc(to.name), "Attach your payment and slip")}
+  <div class="sh">Send to ${esc(to.name)}</div>
+  <div class="l">${to.acct || to.phone
+    ? [["Account number", to.acct], ["Phone number", to.phone]].filter(x => x[1]).map(([l, v]) => `<div class="li"><span><small>${l}</small><br><b style="-webkit-user-select:text;user-select:text">${esc(v)}</b></span><button type="button" class="pill" data-c="${esc(v)}" onclick="copyTxt(this)">Copy</button></div>`).join("")
+    : `<div class="li mu">${esc(to.name)} hasn't added account details yet. Ask them directly.</div>`}</div>
+  <div class="sh">Bills to settle &amp; what you consumed</div>
+  <div class="l">${dues.map(d => { const on = s.sel.includes(d.bill.id); return `<div class="li col">
+    <div onclick="togglePaySel(${d.bill.id})" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <span><b>${esc(d.bill.title)}</b><br><small>${shortDate(d.bill.date)}</small></span>
+      <span style="display:flex;gap:10px;align-items:center"><b>${mh(d.amount)}</b><span class="bd sm ${on ? "ok" : ""}">${on ? "✓" : "○"}</span></span>
+    </div>${consumedHtml(d.bill, currentUserId)}</div>`; }).join("")}</div>
+  <div class="sh">Your share (selected bills)</div>
+  <div class="l">
+    <div class="li"><span>Qty consumed</span><b>${fq(agg.qty)}</b></div>
+    <div class="li"><span>Items subtotal</span><b>${mh(agg.sub)}</b></div>
+    <div class="li"><span>GST (${GST_RATE}%)</span><b>${mh(agg.gst)}</b></div>
+    ${Math.abs(agg.extra) > 0.004 ? `<div class="li"><span>Service / other share</span><b>${mh(agg.extra)}</b></div>` : ""}
+    <div class="li"><b>Total amount</b><b style="font-size:19px">${mh(total)}</b></div>
+  </div>
+  ${offs.length ? `<div class="sh">Set off against what ${esc(to.name)} owes you</div>
+  <div class="l">${offs.map(d => { const on = (s.off || []).includes(d.bill.id); return `<div class="li" onclick="toggleOffSel(${d.bill.id})" style="cursor:pointer">
+      <span><b>${esc(d.bill.title)}</b><br><small>${shortDate(d.bill.date)} · ${esc(to.name)}'s share</small></span>
+      <span style="display:flex;gap:10px;align-items:center"><b class="grn">${mh(d.amount)}</b><span class="bd sm ${on ? "ok" : ""}">${on ? "✓" : "○"}</span></span></div>`; }).join("")}
+    <div class="li mu" style="font-size:13px">Selected amounts are deducted from what you pay. ${esc(to.name)} confirms the set-off, then both balances update.</div></div>` : ""}
+  <div class="sh">Payment</div>
+  <div class="l">
+    <div class="li"><span>Bills selected</span><b>${mh(total)}</b></div>
+    ${offTotal > 0 ? `<div class="li"><span>Set-off (${esc(to.name)} owes you)</span><b class="grn">− ${mh(offTotal)}</b></div>` : ""}
+    <div class="li"><b>Amount to pay</b><b style="font-size:19px">${mh(Math.max(0, net))}</b></div>
+    ${offTotal > total + 0.004 ? `<div class="li neg" style="font-size:13px">Set-off is more than you owe. Deselect some set-off bills.</div>` : ""}
+    ${net > 0.004 ? `<div class="li col"><div class="mu" style="margin-bottom:6px">Method</div>${seg([["bank", "Bank transfer"], ["cash", "Cash"], ["other", "Other"]], s.method, "((m)=>{sheet.method=m;render()})")}</div>` : `<div class="li mu">Fully set off. No money needs to be sent.</div>`}
+    <div class="li"><span>Reference / note</span><input placeholder="Optional" value="${esc(s.note)}" oninput="sheet.note=this.value"></div>
+  </div>
+  ${net > 0.004 ? `<div class="sh">Payment slip ${slipReq ? "(required)" : "(optional)"}</div>` : ""}
+  <div class="l" ${net > 0.004 ? "" : 'style="display:none"'}><div class="li col">${s.slip
+    ? `<img alt="Payment slip" src="${s.slip}" style="width:100%;border-radius:10px;display:block"><button type="button" class="pill r" style="margin-top:8px" onclick="sheet.slip=null;render()">Remove slip</button>`
+    : `<label class="btn sec" style="margin:0">📎 Attach slip photo<input type="file" accept="image/*" style="display:none" onchange="pickSlip(this)"></label>`}</div></div>
+  <div style="margin-top:16px"><button class="btn" onclick="submitPay()" ${s.busy ? "disabled" : ""}>${s.busy ? "Sending…" : (offTotal > 0 ? (net > 0.004 ? "Submit payment + set-off" : "Submit set-off") : "Submit payment")}</button></div>`;
+}
+
+window.submitPay = async function() {
+  const s = sheet, me = currentUserId;
+  if (!s || s.t !== "pay" || s.busy) return;
+  const dues = pairDues(me, s.toId).filter(d => s.sel.includes(d.bill.id) && !payOf(d.bill.id, me));
+  if (!dues.length) return showNotice("Select at least one bill to pay.");
+  const offDues = offsetDues(me, s.toId).filter(d => (s.off || []).includes(d.bill.id));
+  const gross = r2(sum(dues.map(d => d.amount))), offTotal = r2(sum(offDues.map(d => d.amount)));
+  if (offTotal > gross + 0.004) return showNotice("The set-off is more than you owe. Deselect some set-off bills.", "Set-off too high");
+  const amount = r2(gross - offTotal), toName = getPerson(s.toId).name;
+  if (amount > 0.004 && s.method !== "cash" && !s.slip) return showNotice("Attach your payment slip to continue.", "Slip required");
+  const id = nextId(S.payments);
+  s.busy = true; render();
+  if (s.slip && amount > 0.004) {
+    try { await set(ref(db, "splitmate/slips/" + id), s.slip); }
+    catch (e) { s.busy = false; render(); return showNotice("Could not upload the slip: " + e.message, "Upload failed"); }
+  }
+  S.payments.unshift({ id, fromId: me, toId: s.toId, billIds: dues.map(d => d.bill.id), amount, method: offTotal > 0 && amount <= 0.004 ? "Set-off" : METHODS[s.method], note: (s.note || "").trim(), hasSlip: !!s.slip && amount > 0.004, status: "pending", at: Date.now(),
+    ...(offDues.length ? { gross, offsetTotal: offTotal, offsets: offDues.map(d => ({ billId: d.bill.id, personId: d.fromId, amount: d.amount })) } : {}) });
+  const what = offTotal > 0 ? (amount > 0.004 ? `Rf ${f(amount)} (after Rf ${f(offTotal)} set-off)` : `a Rf ${f(offTotal)} set-off`) : `Rf ${f(amount)}`;
+  logAct(`Sent ${offTotal > 0 ? "" : "payment of "}${what} to ${toName}`);
+  saveState();
+  pushNotify([s.toId], offTotal > 0 ? "Set-off to confirm" : "Payment to confirm", `${getPerson(me).name} sent ${what}. Review and confirm.`, "pay-" + id);
+  sheet = null;
+  render();
+  showNotice(`${offTotal > 0 ? "Payment with set-off" : "Payment"} of ${what} sent to ${toName}. Both balances update once ${toName} confirms it.`, "Submitted");
+};
+
+window.openReceipt = async function(id) {
+  sheet = { t: "receipt", id, img: null, loading: true };
+  render();
+  try { const snap = await get(ref(db, "splitmate/receipts/" + id)); if (sheet && sheet.id === id) sheet.img = snap.val(); } catch (e) {}
+  if (sheet && sheet.id === id) { sheet.loading = false; render(); }
+};
+function receiptSheet(s) {
+  const b = S.bills.find(x => x.id === s.id);
+  return `${headB('style="margin-top:6px" onclick="sheet=null;render()"', "‹ Back", "Receipt", b ? esc(b.title) : "")}
+  <div class="l"><div class="li col">${s.loading ? '<div class="mu">Loading receipt…</div>' : s.img ? `<img alt="Receipt" src="${s.img}" style="width:100%;border-radius:10px;display:block">` : '<div class="mu">Receipt is no longer available.</div>'}</div></div>`;
+}
+
+window.openPayment = async function(id) {
+  sheet = { t: "review", id, slip: null, loading: true };
+  render();
+  const p = payById(id);
+  if (p && p.hasSlip) {
+    try { const snap = await get(ref(db, "splitmate/slips/" + id)); if (sheet && sheet.id === id) sheet.slip = snap.val(); } catch (e) { /* shows "No slip" */ }
+  }
+  if (sheet && sheet.id === id) { sheet.loading = false; render(); }
+};
+
+function reviewSheet(s) {
+  const p = payById(s.id);
+  const back = 'style="margin-top:6px" onclick="sheet=null;render()"';
+  if (!p) return `${headB(back, "‹ Back", "Payment", "")}<div class="l"><div class="li mu">This payment no longer exists.</div></div>`;
+  const from = getPerson(p.fromId), to = getPerson(p.toId);
+  const st = p.status === "confirmed" ? ["ok", p.completed ? "Completed" : "Confirmed"] : p.status === "rejected" ? ["no", "Rejected"] : ["pe", "Awaiting confirmation"];
+  const bills = p.billIds.map(id => liveBills().find(b => b.id === id)).filter(Boolean);
+  return `${headB(back, "‹ Back", `${esc(from.name)} → ${esc(to.name)}`, `${shortDate(ldate(new Date(p.at)))} · ${esc(p.method)}`)}
+  <div class="l">
+    ${p.offsets && p.offsets.length ? `<div class="li"><span>Bills covered</span><b>${mh(p.gross)}</b></div>
+    <div class="li"><span>Set off (${esc(to.name)} owes ${esc(from.name)})</span><b class="grn">− ${mh(p.offsetTotal)}</b></div>` : ""}
+    <div class="li"><b>${p.offsets && p.offsets.length ? "Net to pay" : "Amount"}</b><b style="font-size:20px">${mh(p.amount)}</b></div>
+    <div class="li"><span>Status</span><span class="bd ${st[0]}">${st[1]}</span></div>
+    ${p.note ? `<div class="li"><span>Note</span><span>${esc(p.note)}</span></div>` : ""}
+    ${p.reason ? `<div class="li"><span>Reason</span><span class="neg">${esc(p.reason)}</span></div>` : ""}
+  </div>
+  <div class="sh">Bills covered</div>
+  <div class="l">${bills.map(b => `<div class="li col"><div onclick="openBill(${b.id},'${tab}')" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center"><span><b>${esc(b.title)}</b><br><small>${shortDate(b.date)}</small></span><span class="mu">›</span></div>${consumedHtml(b, p.fromId)}</div>`).join("") || '<div class="li mu">Bills were deleted.</div>'}</div>
+  ${p.offsets && p.offsets.length ? `<div class="sh">Set off (your own bills)</div>
+  <div class="l">${p.offsets.map(o => { const b = liveBills().find(x => x.id === o.billId); return b ? `<div class="li"><span><b>${esc(b.title)}</b><br><small>${shortDate(b.date)}</small></span><b class="grn">${mh(o.amount)}</b></div>` : ""; }).join("")}</div>` : ""}
+  <div class="sh">Payment slip</div>
+  <div class="l"><div class="li col">${s.loading ? '<div class="mu">Loading slip…</div>' : s.slip ? `<img alt="Payment slip" src="${s.slip}" style="width:100%;border-radius:10px;display:block">` : p.slipDeleted ? '<div class="mu">Slip was deleted 2 days after the decision.</div>' : '<div class="mu">No slip attached.</div>'}</div></div>
+  ${p.status === "pending" && p.toId === currentUserId ? `<div class="row2" style="margin-top:16px"><button class="btn red" onclick="rejectPay(${p.id})">Reject</button><button class="btn" onclick="confirmPay(${p.id})">${p.offsets && p.offsets.length ? "Confirm" : "Confirm received"}</button></div>` : ""}
+  ${p.status === "pending" && p.fromId === currentUserId ? `<button class="btn sec" style="margin-top:16px" onclick="cancelPay(${p.id})">Cancel this payment</button>` : ""}`;
+}
+
+window.confirmPay = async function(id) {
+  const p = payById(id);
+  if (!p || p.toId !== currentUserId || p.status !== "pending") return;
+  const offT = r2(sum((p.offsets || []).map(o => o.amount)));
+  const msg = offT > 0
+    ? `Confirm ${p.amount > 0.004 ? `you received ${f(p.amount)} from ${getPerson(p.fromId).name}, and` : `${getPerson(p.fromId).name}'s payment is fully covered by a set-off.`} that ${f(offT)} of your own share(s) is set off against it?`
+    : `Confirm you received ${f(p.amount)} from ${getPerson(p.fromId).name}?`;
+  if (!(await showConfirm(msg, offT > 0 ? "Confirm set-off" : "Confirm payment", "Yes, confirm"))) return;
+  p.status = "confirmed"; p.decidedAt = Date.now();
+  p.billIds.forEach(bid => { const b = S.bills.find(x => x.id === bid); if (b) { b.settled = b.settled || {}; b.settled[p.fromId] = true; } });
+  (p.offsets || []).forEach(o => { const b = S.bills.find(x => x.id === o.billId); if (b) { b.settled = b.settled || {}; b.settled[o.personId] = true; } });
+  logAct(`Confirmed payment of Rf ${f(p.amount)} from ${getPerson(p.fromId).name}`);
+  saveState(); sheet = null; render();
+  pushNotify([p.fromId], "Payment confirmed ✓", `${getPerson(p.toId).name} confirmed your payment of Rf ${f(p.amount)}.`, "pay-" + p.id);
+};
+window.rejectPay = async function(id) {
+  const p = payById(id);
+  if (!p || p.toId !== currentUserId || p.status !== "pending") return;
+  const r = await showPrompt("Why are you rejecting this?", "Reject payment", "Optional reason", "");
+  if (r === null) return;
+  p.status = "rejected"; p.reason = String(r).trim(); p.decidedAt = Date.now();
+  logAct(`Rejected payment of Rf ${f(p.amount)} from ${getPerson(p.fromId).name}`);
+  saveState(); sheet = null; render();
+  pushNotify([p.fromId], "Payment rejected", `${getPerson(p.toId).name} rejected your payment of Rf ${f(p.amount)}${p.reason ? ": " + p.reason : "."}`, "pay-" + p.id);
+};
+window.cancelPay = async function(id) {
+  const p = payById(id);
+  if (!p || p.fromId !== currentUserId || p.status !== "pending") return;
+  if (!(await showConfirm("Cancel this payment request?", "Cancel payment", "Cancel payment", true))) return;
+  S.payments = S.payments.filter(x => x.id !== id);
+  set(ref(db, "splitmate/slips/" + id), null).catch(() => {});
+  logAct(`Cancelled own payment of Rf ${f(p.amount)}`);
+  saveState(); sheet = null; render();
+};
+window.ackPay = function(id) {
+  const p = payById(id);
+  if (p) { p.ack = true; saveState(); render(); }
+};
+window.markReceived = async function(billId, fromId) {
+  const b = S.bills.find(x => x.id === billId);
+  if (!b || b.payerId !== currentUserId) return;
+  const d = getBillDues(b).find(x => x.fromId === fromId);
+  if (!d || payOf(billId, fromId)) return;
+  if (!(await showConfirm(`Mark ${f(d.amount)} from ${getPerson(fromId).name} as received for "${b.title}"?`, "Mark received", "Mark received"))) return;
+  b.settled = b.settled || {}; b.settled[fromId] = true;
+  logAct(`Marked ${getPerson(fromId).name}'s Rf ${f(d.amount)} as received for "${b.title}"`);
+  saveState(); render();
+  pushNotify([fromId], "Marked as received ✓", `${getPerson(currentUserId).name} marked your Rf ${f(d.amount)} for "${b.title}" as received.`, "bill-" + b.id);
+};
+window.undoSettled = async function(billId, fromId) {
+  const b = S.bills.find(x => x.id === billId);
+  if (!b || b.payerId !== currentUserId) return;
+  if (!(await showConfirm(`Mark ${getPerson(fromId).name}'s share of "${b.title}" as unpaid again?`, "Undo settlement", "Mark unpaid", true))) return;
+  if (b.settled) delete b.settled[fromId];
+  logAct(`Marked ${getPerson(fromId).name}'s share of "${b.title}" as unpaid again`);
+  saveState(); render();
+};
+
+
+window.go = async function(k) {
+  if (tab === "new" && k !== "new" && billDirty()) {
+    if (!(await confirmLeaveBill())) return;
+    D = blankBill();
+    markClean();
+  }
+  tab = k;
+  billFrom = null;
+  sheet = null;
+  openBillId = null;
+  if (k === "new" && !D) D = blankBill();
+  render();
+  scrollTopMain();
+};
+
+document.addEventListener("keydown", e => {
+  if (currentUserId === null || e.metaKey || e.ctrlKey || e.altKey) return;
+  const el = document.activeElement, typing = el && /INPUT|TEXTAREA|SELECT/.test(el.tagName);
+  if (dlg) {
+    if (e.key === "Escape") { const c = document.querySelector("#dlgov .btn.sec"); if (c) c.click(); e.preventDefault(); }
+    else if (e.key === "Enter" && !(el && el.tagName === "TEXTAREA")) { const ok = document.querySelector("#dlgov .btn:not(.sec)"); if (ok) { ok.click(); e.preventDefault(); } }
+    return;
+  }
+  if (e.key === "Escape") {
+    const back = document.querySelector("#ovl .hdr .pill, #ovl .btn.sec");
+    if (back) { back.click(); e.preventDefault(); }
+    else if (typing) el.blur();
+    return;
+  }
+  if (typing || document.querySelector("#ovl .fp")) return;
+  const k = e.key.toLowerCase();
+  const map = { o: () => go("dash"), n: () => startNewBill(), h: () => go("hist"), w: () => go("owes"), a: () => go("people"), m: () => isAdmin() && go("admin") };
+  if (map[k]) { map[k](); e.preventDefault(); }
+});
+
+window.render = function(opts) {
+  renderAuth();
+
+  const v = document.getElementById("v");
+  const nav = document.getElementById("nav");
+  const ovl = document.getElementById("ovl");
+
+  const fab = document.getElementById("fab");
+  if (currentUserId === null) {
+    v.innerHTML = "";
+    setIconBadge(0);
+    if (fab) fab.innerHTML = "";
+    nav.style.display = "none";
+    ovl.innerHTML = "";
+    return;
+  }
+  if (tab === "admin" && !isAdmin()) tab = "people";
+  sweepSlips();
+  { const meP = getPerson(currentUserId); if (meP && meP.mustChange && !dlg) promptForcePin(); }
+  nav.style.display = "flex";
+
+  const scrollPos = v ? v.scrollTop : 0;
+  const badgeCount = notifCount();
+  setIconBadge(badgeCount);
+  const ae = document.activeElement;
+  const typing = !!(opts && opts.fromRemote && ae && v.contains(ae) && /INPUT|TEXTAREA|SELECT/.test(ae.tagName));
+
+  const IC = {
+    dash: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>`,
+    new: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>`,
+    hist: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>`,
+    owes: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>`,
+    people: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    admin: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>`
+  };
+  const KEYS = { dash: "O", new: "N", hist: "H", owes: "W", people: "A", admin: "M" };
+  const act = tab === "admin" ? "admin" : tab === "people" ? "people" : tab;
+  const item = (k, label, fn) => `<button class="${act === k ? "on" : ""}" onclick="${fn}"><span>${IC[k]}</span><b>${label}</b><kbd>${KEYS[k]}</kbd>${k === "dash" && badgeCount > 0 ? `<em class="bg">${badgeCount > 99 ? "99+" : badgeCount}</em>` : ""}</button>`;
+  const meP2 = getPerson(currentUserId);
+  nav.innerHTML = `<div class="brand"><img src="./apple-touch-icon.png" alt="" onerror="this.style.display='none'"><span>SplitMate</span></div>
+    <div class="nl">Menu</div>
+    ${item("dash", "Overview", "go('dash')")}
+    ${item("new", "New Bill", "startNewBill()")}
+    ${item("hist", "All Bills", "go('hist')")}
+    ${item("owes", "Who owes who", "go('owes')")}
+    <div class="nl">Manage</div>
+    ${item("people", "Account", "go('people')")}
+    ${isAdmin() ? item("admin", "Admin", "go('admin')") : ""}
+    <div class="me"><span class="dot" style="--c:${meP2.color}">${esc(initials(meP2.name))}</span><div>${esc(meP2.name)}<small>${isAdmin() ? "Admin" : "Member"}</small></div></div>`;
+
+  if (!typing) v.innerHTML = tab === "dash"
+    ? viewDash()
+    : tab === "new"
+    ? viewNewBill()
+    : tab === "hist"
+    ? viewHistory()
+    : tab === "owes"
+    ? viewOwes()
+    : tab === "admin"
+    ? viewAdmin()
+    : viewPeopleAndData();
+
+  v.dataset.tab = tab;
+  v.classList.toggle("fab-pad", tab === "dash");
+  v.classList.toggle("nonav", tab === "new");
+  if (fab) fab.innerHTML = tab === "dash" ? `<button class="btn" onclick="startNewBill()">+ New Bill</button>` : "";
+
+  const sheetScroll = (document.querySelector("#ovl .w") || {}).scrollTop || 0;
+  if (!(opts && opts.fromRemote && ovl.contains(ae))) ovl.innerHTML = renderSheetHtml();
+  const newSheetEl = document.querySelector("#ovl .w");
+  if (newSheetEl) newSheetEl.scrollTop = sheetScroll;
+
+  if (tab === "new") {
+    renderPreview();
+    updatePlaceSuggestions();
+  }
+  if (sheet && sheet.t === "item") {
+    updateItemSuggestions();
+  }
+
+  v.scrollTop = scrollPos;
+};
+
+["gesturestart", "gesturechange", "gestureend"].forEach(ev =>
+  document.addEventListener(ev, e => e.preventDefault())
+);
+
+window.matchReceipt = function() {
+  const rec = +D.recTotal || 0;
+  if (!(rec > 0)) return;
+  const diff = r2(rec - calcBill(D).grandTotal);
+  D.other = r2((+D.other || 0) + diff);
+  render();
+};
+
+/* ---- installable web app (PWA) ---- */
+let installEv = null;
+const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEv = e; if (currentUserId !== null && tab === "admin") render(); });
+window.addEventListener("appinstalled", () => { installEv = null; if (currentUserId !== null) render(); });
+window.installApp = async function() {
+  if (!installEv) return;
+  installEv.prompt();
+  try { await installEv.userChoice; } catch (e) {}
+  installEv = null;
+  render();
+};
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+
+/* ---- phone notifications + app icon badge ---- */
+let pushState = "checking"; // checking | unconfigured | needsInstall | unsupported | denied | off | on | busy
+const pushConfigured = () => !!(PUSH_API && VAPID_PUBLIC_KEY);
+const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const b64uToBytes = str => {
+  const b = (str + "=".repeat((4 - str.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/");
+  return Uint8Array.from(atob(b), c => c.charCodeAt(0));
+};
+const pushFlag = () => { try { return localStorage.getItem("splitmate_push") === "1"; } catch (e) { return false; } };
+const setPushFlag = on => { try { on ? localStorage.setItem("splitmate_push", "1") : localStorage.removeItem("splitmate_push"); } catch (e) {} };
+
+function setIconBadge(n) {
+  try {
+    if (!("setAppBadge" in navigator)) return;
+    const pr = n > 0 ? navigator.setAppBadge(n) : navigator.clearAppBadge();
+    if (pr && pr.catch) pr.catch(() => {});
+  } catch (e) {}
+}
+
+async function pushPost(path, body) {
+  const r = await fetch(PUSH_API.replace(/\/$/, "") + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error("Server said " + r.status);
+  return r.json().catch(() => ({}));
+}
+
+async function pushRegister() {
+  if (!pushConfigured() || !pushSupported() || currentUserId === null) return;
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToBytes(VAPID_PUBLIC_KEY) });
+  const me = getPerson(currentUserId);
+  await pushPost("/subscribe", { userId: me.id, pin: me.pin, subscription: sub.toJSON() });
+}
+
+async function pushUnregisterCurrent() {
+  try {
+    if (!pushConfigured() || !pushSupported() || currentUserId === null) return;
+    const me = getPerson(currentUserId);
+    const reg = await navigator.serviceWorker.getRegistration();
+    const sub = reg && await reg.pushManager.getSubscription();
+    if (sub) await pushPost("/unsubscribe", { userId: me.id, pin: me.pin, endpoint: sub.endpoint });
+  } catch (e) {}
+}
+
+async function refreshPushState() {
+  if (!pushConfigured()) pushState = "unconfigured";
+  else if (isIOS && !isStandalone()) pushState = "needsInstall";
+  else if (!pushSupported()) pushState = "unsupported";
+  else if (Notification.permission === "denied") pushState = "denied";
+  else {
+    let sub = null;
+    try { const reg = await navigator.serviceWorker.getRegistration(); sub = reg && await reg.pushManager.getSubscription(); } catch (e) {}
+    pushState = sub && Notification.permission === "granted" && pushFlag() ? "on" : "off";
+  }
+}
+
+window.enablePush = async function() {
+  if (!["off", "denied"].includes(pushState)) return;
+  pushState = "busy"; render();
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { await refreshPushState(); render(); return; }
+    await pushRegister();
+    setPushFlag(true);
+    await refreshPushState(); render();
+    showNotice("Notifications are on for this device. You'll be alerted about new bills and payments.", "Notifications on");
+  } catch (e) {
+    await refreshPushState(); render();
+    showNotice("Could not turn on notifications: " + e.message, "Notifications");
+  }
+};
+
+window.disablePush = async function() {
+  pushState = "busy"; render();
+  try {
+    await pushUnregisterCurrent();
+    const reg = await navigator.serviceWorker.getRegistration();
+    const sub = reg && await reg.pushManager.getSubscription();
+    if (sub) await sub.unsubscribe();
+  } catch (e) {}
+  setPushFlag(false);
+  await refreshPushState(); render();
+};
+
+function pushNotify(toIds, title, body, tag, selfToo) {
+  try {
+    if (!pushConfigured() || currentUserId === null) return;
+    const ids = [...new Set(toIds)].filter(id => id && (selfToo || id !== currentUserId));
+    if (!ids.length) return;
+    const me = getPerson(currentUserId);
+    pushPost("/notify", { fromId: me.id, pin: me.pin, toIds: ids, title, body, tag: tag || undefined }).catch(() => {});
+  } catch (e) {}
+}
+
+window.testPush = function() {
+  pushNotify([currentUserId], "SplitMate test", "Notifications are working on this device 🎉", "test", true);
+};
+
+function pushSection() {
+  const st = pushState;
+  const sub = {
+    checking: "Checking…",
+    unconfigured: "Not set up yet",
+    needsInstall: "On iPhone, add SplitMate to your Home Screen first, then open it from there",
+    unsupported: "This browser doesn't support push notifications",
+    denied: "Blocked. Allow notifications for SplitMate in your phone settings, then tap Retry",
+    off: "Get alerted about new bills and payments",
+    on: "On for this device",
+    busy: "Working…"
+  }[st] || "";
+  const act = st === "off" ? `<button class="pill solid" onclick="enablePush()">Turn on</button>`
+    : st === "denied" ? `<button class="pill" onclick="enablePush()">Retry</button>`
+    : st === "on" ? `<span style="display:flex;gap:6px"><button class="pill" onclick="testPush()">Test</button><button class="pill r" onclick="disablePush()">Turn off</button></span>`
+    : "";
+  return `<div class="sh">Notifications</div>
+  <div class="l"><div class="li"><span><b>Phone notifications</b><br><small>${sub}</small></span>${act}</div></div>`;
+}
+
+/* ---- manual reminders (payer -> unpaid people) ---- */
+const REMIND_MAX = 2;
+const remindsLeft = b => REMIND_MAX - ((b.remindSent && b.remindSent.d === today()) ? (b.remindSent.n || 0) : 0);
+let sweeping = false;
+function sweepSlips() {
+  if (!loaded || sweeping) return;
+  const now = Date.now(), cut = now - 2 * 864e5;
+  let changed = false;
+  S.log = S.log || [];
+  if (S.log.some(e => (e.at || 0) < cut)) { S.log = S.log.filter(e => (e.at || 0) >= cut); changed = true; }
+  const old = S.payments.filter(p => (p.decidedAt || p.at || 0) < cut && ((p.status === "confirmed" && !p.completed) || (p.status === "rejected" && p.hasSlip)));
+  const rcDel = [];
+  S.bills.forEach(b => {
+    if (!b.hasReceipt) return;
+    if (!getBillDues(b).every(d => d.isSettled)) { if (b.receiptDoneAt) { delete b.receiptDoneAt; changed = true; } return; }
+    if (!b.receiptDoneAt) { b.receiptDoneAt = now; changed = true; }
+    else if (b.receiptDoneAt < cut) rcDel.push(b);
+  });
+  if (!old.length && !rcDel.length && !changed) return;
+  sweeping = true;
+  Promise.all([
+    ...old.map(p => p.hasSlip ? set(ref(db, "splitmate/slips/" + p.id), null).catch(() => {}) : null),
+    ...rcDel.map(b => set(ref(db, "splitmate/receipts/" + b.id), null).catch(() => {}))
+  ]).then(() => {
+    old.forEach(o => {
+      const p = payById(o.id);
+      if (!p) return;
+      if (p.hasSlip) p.slipDeleted = true;
+      p.hasSlip = false;
+      if (p.status === "confirmed") p.completed = true;
+    });
+    rcDel.forEach(o => { const b = S.bills.find(x => x.id === o.id); if (b) { b.hasReceipt = false; b.receiptDeleted = true; delete b.receiptDoneAt; } });
+    saveState(); sweeping = false;
+  });
+}
+window.remindNow = function(id) {
+  const b = S.bills.find(x => x.id === id);
+  if (!b || b.payerId !== currentUserId) return;
+  const open = getBillDues(b).filter(d => !d.isSettled && !payOf(id, d.fromId));
+  if (!open.length) return showNotice("Everyone has either paid or has a payment waiting for you to confirm.", "Nothing to remind");
+  if (remindsLeft(b) <= 0) return showNotice("You've already sent 2 reminders for this bill today. You can send more tomorrow.", "Daily limit reached");
+  b.remindSent = { d: today(), n: REMIND_MAX - remindsLeft(b) + 1 };
+  logAct(`Sent payment reminder for "${b.title}"`);
+  saveState();
+  open.forEach(d => pushNotify([d.fromId], "Payment reminder", `You owe Rf ${f(d.amount)} to ${getPerson(b.payerId).name} for "${b.title}".`, "remind-" + id + "-" + d.fromId));
+  showNotice("Reminder sent to " + open.map(d => getPerson(d.fromId).name).join(", ") + `. ${remindsLeft(b)} left today.`, "Reminder sent");
+  render();
+};
+
+/* ---- own spending by month + heat map ---- */
+let spendMonth = null, spendDay = null;
+const mKey = d => String(d || "").slice(0, 7);
+const p2 = n => String(n).padStart(2, "0");
+const mLabel = k => new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, 1).toLocaleString("en", { month: "short", year: "numeric" });
+window.setSpendMonth = k => { spendMonth = k; spendDay = null; render(); };
+window.stepSpendMonth = n => { const [y, m] = spendMonth.split("-").map(Number), d = new Date(y, m - 1 + n, 1); spendMonth = d.getFullYear() + "-" + p2(d.getMonth() + 1); spendDay = null; render(); };
+window.setSpendDay = k => { spendDay = spendDay === k ? null : k; render(); };
+
+function spendHtml(uid) {
+  const byDay = {}, byMonth = {}, dayBills = {};
+  liveBills().filter(b => tripFilter === "All" || (b.trip || "") === tripFilter).forEach(b => {
+    const r = calcBill(b).rows.find(x => x.personId === uid), t = r ? r.tot : 0;
+    if (!(t > 0) || !b.date) return;
+    byDay[b.date] = r2((byDay[b.date] || 0) + t);
+    byMonth[mKey(b.date)] = r2((byMonth[mKey(b.date)] || 0) + t);
+    (dayBills[b.date] = dayBills[b.date] || []).push({ b, t });
+  });
+  const nowK = mKey(today());
+  if (!spendMonth) spendMonth = nowK;
+  const [y, m] = spendMonth.split("-").map(Number);
+  const days = new Date(y, m, 0).getDate(), first = new Date(y, m - 1, 1).getDay();
+  const vals = [...Array(days)].map((_, i) => byDay[`${spendMonth}-${p2(i + 1)}`] || 0);
+  const maxD = Math.max(...vals, 0), tot = r2(sum(vals)), act = vals.filter(v => v > 0).length;
+  const pd = new Date(y, m - 2, 1), prevK = pd.getFullYear() + "-" + p2(pd.getMonth() + 1), prevT = byMonth[prevK] || 0;
+  let cmp = "";
+  if (prevT > 0 || tot > 0) {
+    if (prevT <= 0) cmp = `<span class="mu">No spending in ${mLabel(prevK)}</span>`;
+    else {
+      const dl = r2(tot - prevT), pc = Math.round(Math.abs(dl) / prevT * 100);
+      cmp = Math.abs(dl) < 0.005 ? `<span class="mu">Same as ${mLabel(prevK)}</span>`
+        : `<span class="${dl > 0 ? "neg" : "pos"}">${dl > 0 ? "▲" : "▼"} ${mh(Math.abs(dl))} (${pc}%)</span> <span class="mu">vs ${mLabel(prevK)}</span>`;
+    }
+  }
+  let cells = ["S", "M", "T", "W", "T", "F", "S"].map(d => `<div class="hd">${d}</div>`).join("") + '<div></div>'.repeat(first);
+  vals.forEach((v, i) => {
+    const key = `${spendMonth}-${p2(i + 1)}`;
+    const hue = Math.round(120 - 120 * (maxD > 0 ? v / maxD : 0));
+    const sel = spendDay === key ? "box-shadow:0 0 0 2px var(--tx);" : "";
+    cells += `<div class="c" ${v > 0 ? `onclick="setSpendDay('${key}')"` : ""} style="${sel}${v > 0 ? `cursor:pointer;background:hsl(${hue} 65% 46%);color:${hue > 35 && hue < 85 ? "#000" : "#fff"}` : ""}"><b>${i + 1}</b>${v > 0 ? `<i style="font-size:${[13, 13, 13, 13, 13, 13, 11.5, 10.5, 9.5][Math.min(f(v).length, 8)] || 8.5}px">${f(v)}</i>` : ""}</div>`;
+  });
+  const dl = spendDay && spendDay.startsWith(spendMonth) && dayBills[spendDay] ? dayBills[spendDay] : null;
+  const detail = dl ? `<div style="margin-top:12px;border-top:.5px solid var(--bd);padding-top:8px">
+    <div style="display:flex;justify-content:space-between"><b>${shortDate(spendDay)}</b><b>${mh(byDay[spendDay])}</b></div>
+    ${dl.map(x => `<div onclick="openBill(${x.b.id},'dash')" style="cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px"><span>${esc(x.b.title)} <span class="mu">›</span></span><span>${mh(x.t)}</span></div>`).join("")}
+  </div>` : `<div class="mu" style="font-size:12px;margin-top:10px">Tap a day to see its bills.</div>`;
+  return `<div class="sh">Your spending${tripFilter !== "All" ? " · " + esc(tripFilter) : ""}</div>
+  <div class="l"><div class="li col">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <button class="pill" onclick="stepSpendMonth(-1)">‹</button>
+      <span style="text-align:center"><b>${mLabel(spendMonth)}</b><br><small class="mu">${mh(tot)} · ${act} day${act === 1 ? "" : "s"} with spending</small>${cmp ? `<br><small>${cmp}</small>` : ""}</span>
+      <button class="pill" onclick="stepSpendMonth(1)">›</button>
+    </div>
+    <div class="hm">${cells}</div>
+    <div class="mu" style="font-size:11px;margin-top:8px;display:flex;align-items:center;gap:6px;justify-content:flex-end">Low <span style="width:90px;height:10px;border-radius:5px;display:inline-block;background:linear-gradient(90deg,hsl(120 65% 46%),hsl(60 65% 46%),hsl(0 65% 46%))"></span> High</div>
+    ${detail}
+  </div></div>`;
+}
+
+function payHistHtml(uid) {
+  const ps = S.payments.filter(p => p.fromId === uid || p.toId === uid).sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 10);
+  if (!ps.length) return "";
+  return `<div class="sh">Payments &amp; slips</div><div class="l">${ps.map(p => {
+    const out = p.fromId === uid, o = getPerson(out ? p.toId : p.fromId);
+    const st = p.status === "confirmed" ? ["ok", p.completed ? "Completed" : "Confirmed"] : p.status === "rejected" ? ["no", "Rejected"] : ["pe", "Pending"];
+    return `<div class="li"><span>${out ? "Paid" : "Received from"} <b>${esc(o.name)}</b><br><small>${shortDate(ldate(new Date(p.at)))} · ${esc(p.method)}${p.hasSlip ? " · slip" : ""}</small></span>
+      <span class="stk"><b>${mh(p.amount)}</b><span class="acts"><span class="bd ${st[0]}">${st[1]}</span><button class="pill" onclick="openPayment(${p.id})">View details</button></span></span></div>`;
+  }).join("")}</div>`;
+}
+
+/* iPhone Home Screen app: stretch to the physical bottom edge (round corners) when the page reports a shorter height */
+const lsRead = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsWrite = (k, v) => { try { localStorage.setItem(k, String(v)); } catch (e) {} };
+const numOr = (v, d) => (v !== null && v !== "" && isFinite(+v)) ? +v : d;
+/* iPhone models can't be read directly; the screen size identifies the model family (portrait CSS px) */
+window.hideInstallBanner = () => { lsWrite("splitmate_nobanner", "1"); render(); };
+function installBanner() {
+  if (!isIOS || isStandalone() || lsRead("splitmate_nobanner") === "1") return "";
+  return `<div class="l" style="margin-top:12px;border:1.5px solid var(--ac)"><div class="li col" style="align-items:stretch;gap:6px">
+    <b>You're viewing this in Safari, not as a full-screen app</b>
+    <div style="font-size:14px;line-height:1.5">1. Tap the Share button in Safari<br>2. Choose <b>Add to Home Screen</b>, make sure <b>Open as Web App</b> is on, then tap Add<br>3. Delete any old SplitMate icon, then open the new one</div>
+    <div><button class="pill" onclick="hideInstallBanner()">Hide</button></div></div></div>`;
+}
+const IPHONES = [
+  { name: "iPhone SE / 5s", w: 320, h: 568, top: 20, bottom: 0 },
+  { name: "iPhone 6 / 7 / 8 / SE (2nd, 3rd gen)", w: 375, h: 667, top: 20, bottom: 0 },
+  { name: "iPhone 6 / 7 / 8 Plus", w: 414, h: 736, top: 20, bottom: 0 },
+  { name: "iPhone X / XS / 11 Pro / 12 mini / 13 mini", w: 375, h: 812, top: 47, bottom: 34 },
+  { name: "iPhone XR / XS Max / 11 / 11 Pro Max", w: 414, h: 896, top: 48, bottom: 34 },
+  { name: "iPhone 12 / 12 Pro / 13 / 13 Pro / 14", w: 390, h: 844, top: 47, bottom: 34 },
+  { name: "iPhone 12 / 13 Pro Max / 14 Plus", w: 428, h: 926, top: 47, bottom: 34 },
+  { name: "iPhone 14 Pro / 15 / 15 Pro / 16", w: 393, h: 852, top: 59, bottom: 34 },
+  { name: "iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus", w: 430, h: 932, top: 59, bottom: 34 },
+  { name: "iPhone 16 Pro / 17 Pro", w: 402, h: 874, top: 62, bottom: 34 },
+  { name: "iPhone 16 Pro Max / 17 Pro Max", w: 440, h: 956, top: 62, bottom: 34 }
+];
+function detectIphone() {
+  if (!/iphone|ipod/i.test(navigator.userAgent)) return null;
+  const w = Math.min(screen.width, screen.height), h = Math.max(screen.width, screen.height);
+  return IPHONES.find(m => m.w === w && m.h === h) || null;
+}
+function fitScreen() {
+  return;
+  try {
+    const de = document.documentElement, b = document.body;
+    if (de.classList.contains("android")) {
+      const AH = Math.round((window.visualViewport && visualViewport.height) || innerHeight);
+      b.style.height = AH + "px"; b.style.bottom = "auto"; de.style.height = AH + "px";
+      return;
+    }
+    /* Always reach the physical bottom edge: use the largest of the reported heights */
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;top:0;left:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none";
+    b.appendChild(probe);
+    const lvh = probe.getBoundingClientRect().height || 0;
+    probe.remove();
+    let H = Math.max(innerHeight, lvh);
+    const standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    const kb = window.visualViewport && visualViewport.height < innerHeight - 120;
+    if (standalone && !kb) {
+      const portrait = innerWidth < innerHeight;
+      const sh = portrait ? Math.max(screen.height, screen.width) : Math.min(screen.height, screen.width);
+      if (sh > H && sh - H < 140) H = sh;
+    }
+    b.style.height = H + "px"; b.style.bottom = "auto";
+    de.style.height = H + "px";
+    window.scrollTo(0, 0);
+  } catch (e) {}
+}
+window.showScreenInfo = function() {
+  const m = css => { const d = document.createElement("div"); d.style.cssText = "position:fixed;left:0;top:0;width:1px;visibility:hidden;" + css; document.body.appendChild(d); const h = Math.round(d.getBoundingClientRect().height * 10) / 10; d.remove(); return h; };
+  const L = [
+    `Model: ${(detectIphone() || {}).name || "not recognised"}`,
+    `Standalone: ${isStandalone() ? "yes" : "no"} (iOS: ${isIOS ? "yes" : "no"})`,
+    `Window: ${innerWidth} × ${innerHeight}`,
+    `Screen: ${screen.width} × ${screen.height}`,
+    `Visual viewport height: ${window.visualViewport ? Math.round(visualViewport.height * 10) / 10 : "n/a"}`,
+    `100vh: ${m("height:100vh")} · 100dvh: ${m("height:100dvh")}`,
+    `100svh: ${m("height:100svh")} · 100lvh: ${m("height:100lvh")}`,
+    `Safe top: ${m("height:env(safe-area-inset-top,0px)")} · bottom: ${m("height:env(safe-area-inset-bottom,0px)")}`,
+    `Body height: ${Math.round(document.body.getBoundingClientRect().height)} · bottom: ${Math.round(document.body.getBoundingClientRect().bottom)}`,
+    `Display size: ${zoomLv}`
+  ];
+  showNotice(L.join("\n"), "Screen info");
+};
+window.addEventListener("resize", fitScreen);
+window.addEventListener("orientationchange", () => setTimeout(fitScreen, 250));
+window.addEventListener("pageshow", fitScreen);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) fitScreen(); });
+document.addEventListener("focusin", fitScreen);
+document.addEventListener("focusout", () => setTimeout(fitScreen, 120));
+if (window.visualViewport) { visualViewport.addEventListener("resize", fitScreen); visualViewport.addEventListener("scroll", () => window.scrollTo(0, 0)); }
+fitScreen(); setTimeout(fitScreen, 300); setTimeout(fitScreen, 1200);
+
+applyTheme();
+applyZoom();
+D = blankBill();
+render();
+refreshPushState().then(() => {
+  if (pushState === "on" && currentUserId !== null) pushRegister().catch(() => {});
+  render();
+});
+</script>
 </body>
 </html>
